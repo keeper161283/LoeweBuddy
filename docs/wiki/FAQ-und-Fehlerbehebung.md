@@ -49,6 +49,23 @@ Falls du eine **Dual-Tuner- / Unicable-Anlage** betreibst, kannst du das Verhalt
 
 ---
 
+## 🔐 Wie schützt die Pay-TV-/Sky-PIN-Automatik meine Smartcard vor Sperre?
+
+Sky-Smartcards sperren sich nach 3 Fehleingaben. Loewe Buddy schützt deine Karte mehrfach:
+- Es werden nur exakt **4-stellige numerische PINs** akzeptiert.
+- Die Vollautomatik greift **nur**, wenn Sender (Sky ONID `133` / CI+) **und** FSK-16+/18-Freigabe aus dem TV-EPG (`de.loewe.sl2.epg` Feld `2011` / `ExtendedInfo`) bestätigt sind.
+- Pro `(Sender, Sendung)` wird die PIN **maximal 1×** gesendet – es gibt **niemals** automatische Wiederholungen (Retries).
+- Bei Sky CI+ wird nach der 4. Ziffer standardmäßig **kein `OK`** gesendet (optional pro Karte umschaltbar).
+
+---
+
+## ☁️ Wie stelle ich ein Backup aus OneDrive, Google Drive oder WEB.DE wieder her?
+
+- **Weg 1 (In-App):** Unter *Setup → Backup & Wiederherstellung* auf **„Wiederherstellen“** tippen → im App-Auswahldialog **Samsung Eigene Dateien (mit OneDrive & Google Drive)**, **Google Drive**, **WEB.DE Cloud** oder **Total Commander** wählen.
+- **Weg 2 (Direkt aus der Cloud-App):** Die `.zip`-Backup-Datei direkt in **OneDrive, Google Drive, WEB.DE** oder **Eigene Dateien** antippen → **Teilen** oder **Öffnen mit → Loewe Buddy**.
+
+---
+
 ## 🐛 Wie erstelle ich einen hilfreichen Fehlerbericht?
 
 1. Öffne in Loewe Buddy den **Diagnose-Tab** (sofern im Setup nicht ausgeblendet) und kopiere bei Bedarf die relevanten Zeilen aus dem *Full-Stack-Report*.

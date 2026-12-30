@@ -2,7 +2,7 @@
 
 # 🚀 Installation & Ersteinrichtung
 
-Diese Anleitung führt dich Schritt für Schritt von der ersten Verbindung mit deinem Loewe TV bis zur individuellen Anpassung von Skins, Themes, Hinweis-Icons und Widgets.
+Diese Anleitung führt dich Schritt für Schritt von der ersten Verbindung mit deinem Loewe TV bis zur individuellen Anpassung von Skins, Themes, Hinweis-Icons, Pay-TV-PINs und Widgets.
 
 ---
 
@@ -48,11 +48,24 @@ Unter **Setup → Oberfläche & UI** passt du die App vollständig an deinen Ges
 Im Setup unter **Hinweis-Icons & Animationen** stehen drei Stile mit Live-Vorschau zur Wahl:
 1. **Buddy** – Animiertes Loewe-Buddy-Maskottchen (schraubend bei Arbeit, Daumen hoch bei OK, Hinweiszeichen, traurig bei Fehler).
 2. **Schlicht farbig** – Minimalistische, farbige Loewe-os4-Geometrie-Indikatoren.
-3. **Schlicht** – Puristische, rein **weiße** Zentral-Icons im Geräterahmen (drehende Sanduhr als einziges animiertes Zentral-Icon; statischer OK-Haken, Info-`i` und `X`) mit farbigem, von links nach rechts aufsteigendem Statusbalken.
+3. **Schlicht** – Puristische, rein **weiße** Zentral-Icons im Geräterahmen (drehende Sanduhr als einziges animiertes Zentral-Icon; statischer OK-Haken, Info-`i` und `X`) mit schlichtem, flachem Akzentbalken (bei Arbeit fließend links ↔ rechts gleitend, bei OK/Hinweis/Fehler von links nach rechts aufbauend).
+
+### Navigation & Scroll-Komfort
+- Die **Setup-Unterkategorien-Leiste** (*Oberfläche, Komfort, Medien & EPG, Verbindung & Diagnose, Info*) ist fest oben fixiert und scrollt bei langen Listen nicht mit.
+- Ein dezenter **vertikaler Scrollbalken** am rechten Rand in der aktuellen App-Akzentfarbe zeigt beim vertikalen Scrollen die Position an und blendet sich im Ruhezustand vollständig aus.
 
 ---
 
-## 4. Homescreen-Widget & Sprachen
+## 4. Pay-TV & Sky Jugendschutz-PIN (CI+)
+
+Unter **Setup → Komfort → *Pay-TV & Sky Jugendschutz-PIN (CI+)*** kannst du Pay-TV- und CI-Karten-PINs komfortabel hinterlegen:
+- **Kartenprofile:** Lege z. B. per **`+ Sky-Profil`** (vorbelegt für das komplette Sky-Paket über DVB-ONID `133`, `FSK 16+`, ohne `OK`, `2,5 s` Wartezeit) oder **`+ CI-Karte / Anbieter`** ein oder mehrere Kartenprofile an.
+- **Individuelle Sender-PINs:** Ist am Sender nichts hinterlegt, greift automatisch das passende Kartenprofil. Über die Taste **`PIN`** direkt am Sender (in der Senderliste oder im Sender-EPG-Popup) kannst du einzelnen Sendern bei Bedarf eine andere CI-Karte, eine eigene 4-stellige PIN oder *Deaktiviert* zuweisen.
+- **1-Tipp-Banner & optionale Vollautomatik:** Auf Assist & Senderliste erscheint bei passenden Sendern ein kompakter **„PIN senden“**-Banner. Bei aktivierter **Vollautomatik** sendet die App die 4 Ziffern nach dem Umschalten automatisch – maximal **1× pro Sendung** und ohne automatischen Retry (Schutz vor Smartcard-Sperre durch 3 Fehleingaben).
+
+---
+
+## 5. Homescreen-Widget & Sprachen
 
 - **Natives Android-Widget:** Unter *Setup → Komfort, Widget & Hausautomatisierung* konfigurierst du Layout (*Kompakt / Standard / Erweitert mit EPG*), 5 Haupttasten und 2 Schnellaktions-Slots in einer **1:1-Live-Vorschau**.
 - **7 Sprachen:** Deutsch (`DE`), Englisch (`EN`), Spanisch (`ES`), Französisch (`FR`), Italienisch (`IT`), Niederländisch (`NL`) & Japanisch (`JA`) – inklusive integriertem **Lokalisierungseditor** für eigene Begriffsanpassungen.

@@ -26,7 +26,8 @@ Die primäre Steuerungsschnittstelle für Loewe Chassis **`SL1xx`–`SL5xx`** (L
 | **Tastatureingabe** | `InjectKeyboardKey` (ab `SL2xx`/`SL3xx`–`SL5xx` für Texteingabe in TV-Suchfeldern & Browser) |
 | **Live-Status & Lautstärke** | `GetCurrentStatus`, `GetVolume` (Skalierungsfaktor `× 10.000` auf `SL2xx`–`SL5xx`, d. h. `0..990.000` für `0..99 %`), `SetVolume`, `GetMute`, `SetMute` |
 | **Senderlisten & Umschalten** | `GetListOfChannelLists`, `GetChannelList`, `ZapToMedia` (`channel://...`, inkl. PIP-Kanalwahl), Favoritenlisten-Bearbeitung |
-| **EPG (TV-Datenbank)** | `GetCurrentEvent`, `GetNextEvent` sowie `CreateIterator` / `GetNextItems` auf der internen EPG-Datenbank (`SL3xx`–`SL5xx`), optional angereichert durch freie Web-EPG-Quellen (`Auto`-Modus) |
+| **EPG (TV-Datenbank)** | `GetCurrentEvent`, `GetNextEvent` sowie `CreateIterator` / `GetNextItems` auf der internen EPG-Datenbank `de.loewe.sl2.epg` (`SL3xx`–`SL5xx`, inkl. **DVB-SI Feld `2011`** für numerische FSK-Altersfreigabe `16`/`18`), optional angereichert durch freie Web-EPG-Quellen (`Auto`-Modus) |
+| **Pay-TV / CI+ & Sky-Erkennung** | `GetChannelList` / `GetMediaItem` liefern pro Sender die Attribut-Bitmaske (`Bit 1` = Encrypted, `Bit 2` = CI+, `Bit 16` = Parental Lock, `Bit 2048` = Assigned CI Slot) sowie die `MediaItemUuid` (`chl0:00-00080085ffff…` → **DVB-ONID `0x0085` = `133` = Sky Deutschland**). In Kombination mit DVB-SI Feld `2011` & `ExtendedInfo` erkennt Loewe Buddy FSK-16+/18-Abfragen zuverlässig |
 | **DR+ Archiv & Timer** | `GetDRPlusList` / Archiv-Abfrage, `GetTimerList`, `ProgramTimer`, `DeleteTimer`, DR+ Follow Me & DR+ Share |
 | **OSD & Live-Systemeinstellungen** | OSD-Nachrichten direkt auf dem TV-Bildschirm einblenden; Auslesen & Umschalten von Live-Settings (*Wake-on-LAN, WolInteractive, Multiroom, Ton-/Untertitelspur*), Speicher-Volumes, Kindersicherung & Feature-Upgrades |
 
@@ -57,7 +58,7 @@ Loewe Buddy implementiert eine eigenständige UPnP/DLNA-Schicht für Medienwiede
 | --- | --- |
 | **JSON REST-API (Port `8095`)** | Vollständige Smart-Home-Bridge inkl. HTML-Konsole – siehe **[REST-API-Dokumentation](./REST-API-Dokumentation.md)** |
 | **Android AppFunctions (Gemini)** | 13 native System-AppFunctions (`androidx.appfunctions`) für Sprachbefehle (Ein/Aus, Lautstärke, Mute, Senderwechsel, Bild aus, Sleep-Timer, TV-Status, Geräteliste) |
-| **Android Share Target** | Eingehende YouTube-Links (inkl. `?t=`-Zeitstempel) per *Teilen → Loewe Buddy* direkt an den TV, die Warteschlange oder das Assist-OLED übergeben |
+| **Android Share & Open Target** | Eingehende YouTube-Links (`text/plain`, inkl. `?t=`) direkt an TV/OLED übergeben **sowie** `.zip`-Backups per *Teilen / Öffnen mit → Loewe Buddy* (`ACTION_SEND` / `ACTION_VIEW`) direkt aus OneDrive, Google Drive, Nextcloud oder Eigene Dateien wiederherstellen |
 | **Homescreen-Widgets** | Natives Fernbedienungs- & EPG-Widget (*Kompakt / Standard / Erweitert*) mit 1:1-Live-Editor im Setup |
 | **Backup-Archiv (`.zip` / `AES-256-GCM`)** | Portables Komplett-Backup über Android Storage Access Framework (SAF) für Cloud-Speicher & Lokal sowie Android Auto-Backup (Google One) – siehe **[Backup & Wiederherstellung](./Backup-und-Wiederherstellung.md)** |
 
