@@ -83,9 +83,12 @@
     <li>Es ist kein Benutzerkonto und keine Registrierung erforderlich.</li>
   </ul>
 
-  <h2>3. Lokale Speicherung auf dem Gerät</h2>
+  <h2>3. Lokale Speicherung &amp; optionale Backups</h2>
   <p>
-    Alle Einstellungen (z. B. IP-/MAC-Adressen Ihrer Geräte, lokale Pairing-Token, EPG-Zwischenspeicher, eigene Senderlogos/Gerätebilder sowie optionale Mobile-Recording-Angaben) werden ausschließlich lokal im privaten App-Speicher Ihres Android-Geräts gespeichert und können jederzeit über <em>Setup → App komplett zurücksetzen</em> vollständig gelöscht werden.
+    Alle Einstellungen (z. B. IP-/MAC-Adressen Ihrer Geräte, lokale Pairing-Token, Widget-/OLED-Layouts, EPG-Zwischenspeicher, eigene Senderlogos/Gerätebilder, Sprach-Anpassungen sowie optionale Mobile-Recording-Angaben) werden ausschließlich lokal im privaten App-Speicher Ihres Android-Geräts gespeichert und können jederzeit über <em>Setup → App komplett zurücksetzen</em> vollständig gelöscht werden.
+  </p>
+  <p>
+    <strong>Optionale Datensicherung:</strong> Auf Wunsch unterstützt die App das systemeigene <em>Android Auto-Backup</em> (Google-Konto) sowie einen manuell ausgelösten Export/Import als ZIP-Archiv (optional mit AES-256-GCM-Passwortverschlüsselung) an einen von Ihnen selbst gewählten Speicherort (lokal auf dem Gerät oder in Ihrem eigenen Cloud-Speicher wie Google Drive, OneDrive oder Nextcloud). Der Entwickler erhält zu keinem Zeitpunkt Zugriff auf Ihre Sicherungsdaten.
   </p>
 
   <h2>4. Netzwerkzugriffe &amp; optionale externe Quellen</h2>
@@ -130,7 +133,8 @@
 
   <h2>3. Local Storage &amp; Optional Network Requests</h2>
   <ul>
-    <li>All TV profiles, pairing tokens, cached EPG data, and custom images are stored strictly locally on your device and can be erased anytime via <em>Setup → Reset App</em>.</li>
+    <li>All TV profiles, pairing tokens, widget/OLED layouts, localization overrides, cached EPG data, and custom images are stored strictly locally on your device and can be erased anytime via <em>Setup → Reset App</em>.</li>
+    <li>Optional backups use Android’s built-in Auto Backup (Google account) or a user-initiated ZIP archive export/import (optionally AES-256-GCM password-encrypted) saved to a destination chosen by you (local storage or your own cloud drive). The developer never has access to your backup data.</li>
     <li>Optional public XMLTV EPG feeds, public station logo repositories (<code>tv-logo/tv-logos</code>), and user-initiated YouTube searches connect directly from your device to those providers.</li>
     <li>The foreground service (<code>mediaPlayback</code>) is used exclusively to keep the local DLNA Media Server active while streaming user-selected files to your TV with the screen turned off.</li>
   </ul>
