@@ -15,9 +15,9 @@ Sicherheitsrelevante Korrekturen werden für den aktuellen Release- und Beta-Zwe
 
 | Version / Kanal | Sicherheitsupdates |
 | --- | :---: |
-| `v1.8.x` (Aktuelle Beta / Entwicklung) | ✅ Aktiv unterstützt |
-| `v1.5.x` (Google Play Release) | ✅ Aktiv unterstützt |
-| `< v1.5.0` | ❌ Nicht mehr unterstützt |
+| `v1.8.14+` (Aktuelle Beta / Entwicklung) | ✅ Aktiv unterstützt |
+| `v1.8.13` (Aktuelles Google Play Release) | ✅ Aktiv unterstützt |
+| `< v1.8.13` | ❌ Nicht mehr unterstützt |
 
 ---
 

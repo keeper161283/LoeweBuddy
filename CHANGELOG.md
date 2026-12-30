@@ -2,12 +2,16 @@
 
 Alle nennenswerten Änderungen an **Loewe Buddy** (`de.community.tvbuddy`) orientieren sich an [Semantic Versioning](https://semver.org/).
 
-## [1.8.13] – 2026-12-30 (Build 10813 – Hell-/Dunkel-/System-Thema, Silberne Assist, 3 Hinweis-Iconsets, Cloud-/Lokal-Backup & „Bild aus“-Fix)
+## [1.8.14-beta] – Unveröffentlicht *(Beta-Entwicklungsstand)*
 ### Hinzugefügt
 - **Hell-/Dunkel-/System-Design (`AppThemeMode`) & authentische helle Assist-Skins:** App-weites Farbschema (*System / Hell / Dunkel*) mit WCAG-AA-Kontrasten, originalgetreuer **silberner Classic Assist** (mattschwarzer Kopf, silberweiße Power-Taste & gebürsteter Aluminium-Korpus) sowie **grauer Assist Easy** im Hellmodus; Senderlogo-Kacheln bleiben für weiße Logos automatisch dunkel geschützt.
 - **Drittes Hinweis-Iconset „Schlicht“ & einheitliche Benennung:** Im Setup stehen nun **Buddy**, **Schlicht farbig** und **Schlicht** zur Wahl – das neue Set *Schlicht* nutzt rein weiße Geräte-Zentralicons (nur drehende Sanduhr animiert; OK-Haken, Info-`i` und `X` statisch) mit farbigem, von links nach rechts aufsteigendem Balken.
-- **App-Einstellungen Backup & Restore (Cloud + lokal):** Übersichtliche Sichern-&-Wiederherstellen-Ansicht ohne Redundanzen für alle TV-Profile, OLED-, Widget-, Sprach-, Senderlogo-, Gerätebild-, Sendertabellen- und Verlaufseinstellungen – direkt über Google Drive, OneDrive, Nextcloud oder lokalen Speicher (optional **AES-256-GCM**-verschlüsselt) sowie Android Auto-Backup (Google One).
+- **Entschlackte Cloud- & Lokal-Backup-/Restore-Oberfläche:** Sichern & Wiederherstellen gleichberechtigt nebeneinander ohne Redundanzen (inkl. *Teilen* direkt im Export-Dialog) sowie klar abgetrenntem Android Auto-Backup (Google One).
 - **Verbessertes Erstverwendungs-Onboarding & TV-Verwaltung:** Ohne eingerichteten TV bieten die Ansichten jetzt direkt **„Im WLAN suchen“** (wechselt ins TV-Menü und startet den Scan) und **„Meine Loewe TVs“** an; außerdem lässt sich jeder gespeicherte TV inkl. des letzten Profils sauber mit Bestätigungsdialog löschen.
+
+## [1.8.13] – 2026-12-30 *(Release – Build 10813)*
+### Hinzugefügt
+- **App-Einstellungen Backup & Restore (Cloud + lokal):** Vollständige Sicherung & Wiederherstellung aller TV-Profile, OLED-, Widget-, Sprach-, Senderlogo-, Gerätebild-, Sendertabellen- und Verlaufseinstellungen – wahlweise automatisch über **Android Cloud Auto-Backup** oder als portables Archiv (Google Drive, OneDrive, Nextcloud oder Lokal, optional **AES-256-GCM**-verschlüsselt) inkl. sofortiger Widget-Synchronisation.
 
 ### Behoben
 - **Positions- & mehrkanaltonsicheres „Bild aus“-Makro:** Im Live-TV und bei DR+-Wiedergabe synchronisiert eine deterministische `P-/HOCH`-Sequenz die gemerkte Menüposition immer sicher auf den letzten Eintrag (*Weitere Einstellungen*) und fährt von unten direkt auf „Bild aus“ (`3× HOCH` im Live-TV, `1× HOCH` bei DR+, `2× HOCH` bei DLNA) – unabhängig von gemerkter Position, Kanalwechsel oder fehlenden Mehrkanalton-/Untertitel-Einträgen.
