@@ -1,4 +1,4 @@
-> 📚 **Wiki-Navigation:** [🏠 Startseite](./Home.md) · [🔌 REST-API](./REST-API-Dokumentation.md) · [🧩 Schnittstellen & Protokolle](./Schnittstellen-und-Protokolle.md) · [🚀 Einrichtung](./Installation-und-Ersteinrichtung.md) · [☁️ Backup](./Backup-und-Wiederherstellung.md) · [❓ FAQ](./FAQ-und-Fehlerbehebung.md)
+> 📚 **Wiki-Navigation:** [🏠 Startseite](./Home.md) · [🎙️ Sprachbefehle](./Sprachbefehle.md) · [🔌 REST-API](./REST-API-Dokumentation.md) · [🧩 Schnittstellen & Protokolle](./Schnittstellen-und-Protokolle.md) · [📟 RS-232](./RS232-Schnittstelle.md) · [🚀 Einrichtung](./Installation-und-Ersteinrichtung.md) · [☁️ Backup](./Backup-und-Wiederherstellung.md) · [❓ FAQ](./FAQ-und-Fehlerbehebung.md)
 
 # Willkommen im Loewe Buddy Wiki
 
@@ -10,8 +10,10 @@
 
 | Bereich | Inhalt |
 | --- | --- |
+| **[🎙️ Sprachbefehle](./Sprachbefehle.md)** | Vollständige Liste aller deutschen & englischen Sprachbefehle (In-App, Gemini & REST-API): Lautstärke `±Wert`, Aufnahme Start/Stopp, EPG-Timer-Suche, **Pay-TV/Sky Jugendschutz-PIN**, Sender-Aliase, Sleep-Timer, DR+/DLNA & YouTube |
 | **[🔌 REST-API-Dokumentation](./REST-API-Dokumentation.md)** | Integrierter HTTP/JSON-Server (Port `8095`), Authentifizierung, alle Endpunkte, RC-Codes sowie fertige Beispiele für **Home Assistant, ioBroker, Node-RED, openHAB & Loxone** |
 | **[🧩 Schnittstellen & Protokolle](./Schnittstellen-und-Protokolle.md)** | Loewe SOAP/XML (Port `905`), UPnP/DLNA, DIAL, Wake-on-LAN, Android AppFunctions, Backup-Archivformat (`AES-256-GCM`) & **Chassis-Kompatibilitätsmatrix** |
+| **[📟 RS-232 Schnittstellendefinition](./RS232-Schnittstelle.md)** | Offizielle Loewe RS-232-Referenz (`L27xx` V2.0.1, `SL3xx/SL4xx` V4.1.1 & MediaCenter `LMCX`): RJ12-Pinout, alle Befehle, RC5-Tabelle & Praxisbeispiele (Terminal, Python, `dmenu`-Türklingel-PIP & `ser2net`) |
 | **[🚀 Installation & Ersteinrichtung](./Installation-und-Ersteinrichtung.md)** | Erststart mit direkter WLAN-Suche, Kopplung am TV, Multi-TV-Verwaltung, Themes (*Hell/Dunkel/System*), Skins & die 3 Hinweis-Iconsets (*Buddy*, *Schlicht farbig*, *Schlicht*) |
 | **[☁️ Backup & Wiederherstellung](./Backup-und-Wiederherstellung.md)** | Komplett-Backup & Restore über Cloud-Speicher (Google Drive, OneDrive, Nextcloud) oder Lokal mit optionalem AES-256-Passwortschutz + Android Auto-Backup (Google One) |
 | **[❓ FAQ & Fehlerbehebung](./FAQ-und-Fehlerbehebung.md)** | Lösungen zu *Bild aus / Audio-Only*, Wake-on-LAN, MB180, Sat-PIP, EPG-Quellen, Cover-Matching & Diagnose-Tab |

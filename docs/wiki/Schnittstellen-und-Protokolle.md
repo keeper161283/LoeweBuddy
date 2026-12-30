@@ -1,4 +1,4 @@
-> 📚 **Wiki-Navigation:** [🏠 Startseite](./Home.md) · [🔌 REST-API](./REST-API-Dokumentation.md) · [🧩 Schnittstellen & Protokolle](./Schnittstellen-und-Protokolle.md) · [🚀 Einrichtung](./Installation-und-Ersteinrichtung.md) · [☁️ Backup](./Backup-und-Wiederherstellung.md) · [❓ FAQ](./FAQ-und-Fehlerbehebung.md)
+> 📚 **Wiki-Navigation:** [🏠 Startseite](./Home.md) · [🎙️ Sprachbefehle](./Sprachbefehle.md) · [🔌 REST-API](./REST-API-Dokumentation.md) · [🧩 Schnittstellen & Protokolle](./Schnittstellen-und-Protokolle.md) · [📟 RS-232](./RS232-Schnittstelle.md) · [🚀 Einrichtung](./Installation-und-Ersteinrichtung.md) · [☁️ Backup](./Backup-und-Wiederherstellung.md) · [❓ FAQ](./FAQ-und-Fehlerbehebung.md)
 
 # 🧩 Schnittstellen & Protokolle
 
@@ -57,7 +57,8 @@ Loewe Buddy implementiert eine eigenständige UPnP/DLNA-Schicht für Medienwiede
 | Schnittstelle | Beschreibung |
 | --- | --- |
 | **JSON REST-API (Port `8095`)** | Vollständige Smart-Home-Bridge inkl. HTML-Konsole – siehe **[REST-API-Dokumentation](./REST-API-Dokumentation.md)** |
-| **Android AppFunctions (Gemini)** | 13 native System-AppFunctions (`androidx.appfunctions`) für Sprachbefehle (Ein/Aus, Lautstärke, Mute, Senderwechsel, Bild aus, Sleep-Timer, TV-Status, Geräteliste) |
+| **Android AppFunctions (Gemini) & Sprachbefehle** | 13 native System-AppFunctions (`androidx.appfunctions`) & natürlicher Deutsch-/Englisch-Parser inkl. exakter Lautstärke `±Wert`, Aufnahme/EPG-Timer & Pay-TV-PIN – siehe **[Sprachbefehle](./Sprachbefehle.md)** |
+| **RS-232C Steuerung (`L27xx` / `SL1xx`–`SL4xx` & MediaCenter)** | Serielle Hausautomatisierungs-Referenz (RJ12-Pinout, Befehle, `dmenu` & Praxisbeispiele) – siehe **[RS-232 Schnittstellendefinition](./RS232-Schnittstelle.md)** |
 | **Android Share & Open Target** | Eingehende YouTube-Links (`text/plain`, inkl. `?t=`) direkt an TV/OLED übergeben **sowie** `.zip`-Backups per *Teilen / Öffnen mit → Loewe Buddy* (`ACTION_SEND` / `ACTION_VIEW`) direkt aus OneDrive, Google Drive, Nextcloud oder Eigene Dateien wiederherstellen |
 | **Homescreen-Widgets** | Natives Fernbedienungs- & EPG-Widget (*Kompakt / Standard / Erweitert*) mit 1:1-Live-Editor im Setup |
 | **Backup-Archiv (`.zip` / `AES-256-GCM`)** | Portables Komplett-Backup über Android Storage Access Framework (SAF) für Cloud-Speicher & Lokal sowie Android Auto-Backup (Google One) – siehe **[Backup & Wiederherstellung](./Backup-und-Wiederherstellung.md)** |
