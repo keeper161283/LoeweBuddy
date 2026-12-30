@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Netzwerksicherheits-Konfiguration für den lokalen Loewe TV SOAP-Endpunkt
+  (http://<tv-ip>:905/loewe_tablet_0001).
+
+  Android unterstützt in <domain>-Einträgen keine CIDR-/Subnetz-Wildcards
+  (wie 192.168.0.0/16). Daher ist Cleartext-HTTP hier über <base-config>
+  freigegeben, während LoeweSoapConfig standardmäßig zusätzlich prüft,
+  dass Zieladressen im lokalen Heimnetz (RFC-1918 / Link-Local / .local) liegen.
+
+  Optional kann für eine feste TV-IP die Regel auf ein einzelnes Ziel
+  eingeschränkt werden:
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">192.168.1.50</domain>
+    </domain-config>
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

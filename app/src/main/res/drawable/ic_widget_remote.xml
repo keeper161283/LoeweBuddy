@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Scharfkantige Loewe Assist Fernbedienung im Minimal-Stil -->
+    <path
+        android:fillColor="#FF151920"
+        android:strokeColor="#FFE8EDF2"
+        android:strokeWidth="1.5"
+        android:pathData="M7,2 L17,2 L17,22 L7,22 Z" />
+    <!-- Obere Statusleiste / Power -->
+    <path
+        android:fillColor="#FFE05252"
+        android:pathData="M13.2,4.5 L15.2,4.5 L15.2,6.5 L13.2,6.5 Z" />
+    <path
+        android:fillColor="#FF6EC6FF"
+        android:pathData="M8.8,4.5 L11.5,4.5 L11.5,6.5 L8.8,6.5 Z" />
+    <!-- Steuerkreuz-Ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF6EC6FF"
+        android:strokeWidth="1.4"
+        android:pathData="M12,9.2 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+    <path
+        android:fillColor="#FFE8EDF2"
+        android:pathData="M11.2,8.4 L12.8,8.4 L12.8,10.0 L11.2,10.0 Z" />
+    <!-- Tasten-Linien unten -->
+    <path
+        android:fillColor="#FF8E9AA8"
+        android:pathData="M9,14.5 L15,14.5 L15,15.8 L9,15.8 Z" />
+    <path
+        android:fillColor="#FF6EC6FF"
+        android:pathData="M9,17.5 L15,17.5 L15,19.2 L9,19.2 Z" />
+</vector>

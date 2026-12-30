@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Statische Android-Shortcuts für Launcher, Google Assistant & System-Gemini -->
+    <shortcut
+        android:shortcutId="tv_voice_command"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_voice_short"
+        android:shortcutLongLabel="@string/shortcut_voice_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="de.community.tvbuddy"
+            android:targetClass="de.loewe.remote.MainActivity"
+            android:data="loewebuddy://voice" />
+        <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
+            <parameter-binding
+                android:key="feature"
+                android:value="@string/shortcut_voice_short" />
+        </capability-binding>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="tv_screen_off"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_screen_off_short"
+        android:shortcutLongLabel="@string/shortcut_screen_off_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="de.community.tvbuddy"
+            android:targetClass="de.loewe.remote.MainActivity"
+            android:data="loewebuddy://voice?q=Bild%20aus" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="tv_drplus_search"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_drplus_short"
+        android:shortcutLongLabel="@string/shortcut_drplus_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="de.community.tvbuddy"
+            android:targetClass="de.loewe.remote.MainActivity"
+            android:data="loewebuddy://drplus" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="tv_dlna_search"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_dlna_short"
+        android:shortcutLongLabel="@string/shortcut_dlna_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="de.community.tvbuddy"
+            android:targetClass="de.loewe.remote.MainActivity"
+            android:data="loewebuddy://dlna" />
+    </shortcut>
+
+    <!-- Google Assistant / System-Gemini App Actions Capabilities -->
+    <capability android:name="actions.intent.OPEN_APP_FEATURE">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="de.community.tvbuddy"
+            android:targetClass="de.loewe.remote.MainActivity">
+            <url-template android:value="loewebuddy://feature{?name}" />
+            <parameter
+                android:name="feature"
+                android:key="name" />
+        </intent>
+    </capability>
+
+    <capability android:name="actions.intent.GET_THING">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="de.community.tvbuddy"
+            android:targetClass="de.loewe.remote.MainActivity">
+            <url-template android:value="loewebuddy://voice{?q}" />
+            <parameter
+                android:name="thing.name"
+                android:key="q" />
+        </intent>
+    </capability>
+</shortcuts>

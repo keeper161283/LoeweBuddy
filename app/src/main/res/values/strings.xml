@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Loewe Buddy</string>
+    <string name="widget_remote_label">Loewe Buddy Fernbedienung</string>
+    <string name="widget_remote_description">Frei belegbare Fernbedienungstasten, Live-Status, Bild aus, YouTube &amp; Sprache direkt vom Homescreen.</string>
+    <string name="widget_epg_label">Loewe Buddy EPG &amp; Live-Status</string>
+    <string name="widget_epg_description">Aktuelle &amp; nächste Sendung, Timer-Status sowie Direkt-Tasten für TV-EPG, TV-DR+ und Sprache.</string>
+    <string name="widget_fallback_reload">Widget wird aktualisiert…</string>
+    <string name="appfunctions_display_description">Loewe TVs im Heimnetz steuern (Ein/Aus, Lautstärke, Mute, Sender, Bild aus, Sleep-Timer, YouTube, DR+- &amp; DLNA-Suche).</string>
+    <string name="shortcut_voice_short">TV Sprachbefehl</string>
+    <string name="shortcut_voice_long">Loewe TV per Sprachbefehl steuern</string>
+    <string name="shortcut_screen_off_short">Bild aus</string>
+    <string name="shortcut_screen_off_long">Loewe TV Bild aus (Audio-Only)</string>
+    <string name="shortcut_drplus_short">DR+ Archiv</string>
+    <string name="shortcut_drplus_long">Loewe DR+ Aufnahmen durchsuchen</string>
+    <string name="shortcut_dlna_short">DLNA Suche</string>
+    <string name="shortcut_dlna_long">DLNA Medienserver durchsuchen</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
+    appfn:instructions="Controls Loewe TVs on the local home network: inspect TV status, list configured TVs, switch power on or standby, set volume or toggle mute, turn off the display panel while keeping audio playing, set or cancel the TV sleep timer (15 to 120 minutes), switch TV channels by number or name, play YouTube videos on the TV without restarting an already open YouTube app, search DR+ hard-disk recordings, search DLNA media servers, and execute natural-language German or English TV commands. Call listConfiguredTvs first when the user refers to a specific room or TV name."
+    appfn:displayDescription="@string/appfunctions_display_description" />
