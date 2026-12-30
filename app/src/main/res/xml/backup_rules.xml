@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<full-backup-content>
-    <include domain="file" path="datastore/" />
-    <include domain="file" path="loewe_settings_mirror_v1.json" />
-    <include domain="file" path="channel_backups/" />
-    <include domain="file" path="playback_history_v1.json" />
-    <include domain="file" path="localization_overrides/" />
-</full-backup-content>
