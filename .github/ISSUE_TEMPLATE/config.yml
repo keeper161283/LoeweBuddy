@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📚 Loewe Buddy Wiki (REST-API, Schnittstellen & FAQ)
+    url: https://github.com/keeper161283/LoeweBuddy/wiki
+    about: Dokumentation zu REST-API, SOAP/DLNA-Schnittstellen, Einrichtung, Backup und häufigen Fragen.
+  - name: 🔒 Sicherheitslücke privat melden
+    url: https://github.com/keeper161283/LoeweBuddy/blob/main/SECURITY.md
+    about: Bitte melde Sicherheitsprobleme nicht öffentlich, sondern gemäß unserer Security Policy.

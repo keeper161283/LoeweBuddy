@@ -1,0 +1,43 @@
+name: TV-Chassis & Geräte-Kompatibilität
+description: Melde Testergebnisse für ein Loewe TV-Modell, Chassis oder Audiogerät für die Wiki-Matrix
+title: "[Kompatibilität]: "
+labels: ["compatibility", "documentation"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Loewe Modell & Artikelnummer (optional)
+      placeholder: "z. B. Loewe bild 7.55 / Art 48 / Reference 85"
+    validations:
+      required: true
+
+  - type: input
+    id: chassis
+    attributes:
+      label: Chassis & Firmware-Version
+      placeholder: "z. B. SL420 / V5.4.6.0"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: features
+    attributes:
+      label: Erfolgreich getestete Funktionen
+      options:
+        - label: LAN-Erkennung & Kopplung (Port 905)
+        - label: Fernbedienung (Assist-Tasten & Lautstärke)
+        - label: Senderliste, Logos & EPG
+        - label: Bild-in-Bild (PIP)
+        - label: DR+ Archiv & Timer
+        - label: Live-TV / DR+ Streaming aufs Smartphone
+        - label: DLNA / UPnP Medienwiedergabe
+        - label: Wake-on-LAN (Standby → Ein)
+        - label: Bild aus / Audio-Only Makro
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Besonderheiten / Einschränkungen
+      description: Gibt es Abweichungen oder hilfreiche Tipps für andere Besitzer dieses Chassis?
+    validations:
+      required: false

@@ -1,0 +1,64 @@
+name: Fehlerbericht (Bug Report)
+description: Melde ein Problem oder unerwartetes Verhalten in Loewe Buddy
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vielen Dank für deine Rückmeldung! Bitte prüfe vorab die [Known Issues](https://github.com/keeper161283/LoeweBuddy/blob/main/docs/KNOWN_ISSUES.md) und das [Wiki](https://github.com/keeper161283/LoeweBuddy/wiki).
+        **Wichtig:** Bitte keine persönlichen E-Mail-Adressen, PINs oder REST-API-Tokens in Logs einfügen!
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App-Version
+      description: Sichtbar unter Setup → Info & Impressum (z. B. v1.5.0 oder v1.8.13)
+      placeholder: "z. B. v1.8.13 (Build 10813)"
+    validations:
+      required: true
+
+  - type: input
+    id: tv_info
+    attributes:
+      label: Loewe TV-Modell, Chassis & Firmware
+      description: Modellname, Chassis (z. B. SL420, SL320, SL520, MB180) und TV-Softwareversion
+      placeholder: "z. B. Reference 85, Chassis SL420, FW 5.4.6.0, per LAN"
+    validations:
+      required: true
+
+  - type: input
+    id: device_info
+    attributes:
+      label: Smartphone / Tablet & Android-Version
+      placeholder: "z. B. Samsung Galaxy S26, Android 16/17"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Beschreibung des Fehlers
+      description: Was passiert genau und was hättest du stattdessen erwartet?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Nachstellen
+      placeholder: |
+        1. Öffne Reiter '...'
+        2. Tippe auf '...'
+        3. Ergebnis: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Diagnose-Auszug / Screenshots (optional, anonymisiert)
+      description: Optionaler Auszug aus dem Diagnose-Tab (bitte ohne private Daten/Tokens).
+      render: text
+    validations:
+      required: false

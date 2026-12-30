@@ -6,11 +6,26 @@
 
 Unabhängige, werbefreie Heimnetz-Companion-App für klassische und moderne **Loewe Fernseher** (`SL1xx`–`SL5xx` & `MB180`) – **100 % lokal, kein Konto, kein Tracking**.
 
-🌐 **Live-Webseite (GitHub Pages mit interaktiver Galerie & Video-Player):**  
+🌐 **Projekt-Webseite (GitHub Pages):**  
 https://keeper161283.github.io/LoeweBuddy/
+
+📚 **Wiki & Technische Dokumentation (REST-API, Schnittstellen, Protokolle & FAQ):**  
+https://github.com/keeper161283/LoeweBuddy/wiki
 
 🔒 **Datenschutzerklärung / Privacy Policy (Play-Store-URL):**  
 https://keeper161283.github.io/LoeweBuddy/privacy-policy.html
+
+---
+
+## 📚 Dokumentation im Wiki
+
+Die ausführliche technische Dokumentation ist strukturiert im **[GitHub Wiki](https://github.com/keeper161283/LoeweBuddy/wiki)** gepflegt:
+- **[Startseite (Home)](https://github.com/keeper161283/LoeweBuddy/wiki)** – Überblick, Architektur & Schnellstart
+- **[REST-API-Dokumentation](https://github.com/keeper161283/LoeweBuddy/wiki/REST-API-Dokumentation)** – Alle HTTP/JSON-Endpunkte (Port `8095`), Bearer-Token-Auth, RC-Code-Tabelle & fertige Beispiele für **Home Assistant, ioBroker, Node-RED & cURL**
+- **[Schnittstellen & Protokolle](https://github.com/keeper161283/LoeweBuddy/wiki/Schnittstellen-und-Protokolle)** – Loewe SOAP/XML (Port `905`), UPnP/DLNA, DIAL, Wake-on-LAN, Backup-Archivformat (`AES-256-GCM`), Android AppFunctions & **Chassis-Kompatibilitätsmatrix (`SL1xx`–`SL5xx`, `MB180`, `SL7xx+`)**
+- **[Installation & Ersteinrichtung](https://github.com/keeper161283/LoeweBuddy/wiki/Installation-und-Ersteinrichtung)** – WLAN-Suche, Kopplung, Multi-TV-Verwaltung, Themes, Skins & Hinweis-Iconsets
+- **[Backup & Wiederherstellung](https://github.com/keeper161283/LoeweBuddy/wiki/Backup-und-Wiederherstellung)** – Cloud- & Lokal-Backup (Google Drive, OneDrive, Nextcloud, Lokal) & Google One Auto-Backup
+- **[FAQ & Fehlerbehebung](https://github.com/keeper161283/LoeweBuddy/wiki/FAQ-und-Fehlerbehebung)** – Antworten zu *Bild aus*, Wake-on-LAN, MB180, EPG & Diagnose
 
 ---
 
@@ -39,16 +54,18 @@ Offizieller Play-Store-Release-Stand:
 ## 🧪 Beta / Vorschau `v1.8.13+` *(Aktueller Entwicklungsstand)*
 
 Alle neuen Funktionen in Entwicklung für das nächste große Update nach `v1.5.0`:
-- **Cloud- & Lokal-Backup (optional AES-256-GCM):** Android Cloud Auto-Backup (Google One) + portables ZIP-Komplett-Backup für Google Drive, OneDrive, Nextcloud oder Lokal (inkl. aller TV-Profile, Widget-/OLED-Editoren, Sprache/i18n-Overrides, Sender-Backups, eigener Logos & Gerätebilder).
-- **Interaktiver 1:1 Homescreen-Widget-Editor & EPG-Widget:** Natives Fernbedienungs- & EPG-Widget mit 5 frei belegbaren Haupttasten und 2 Schnellaktions-Slots.
-- **Interaktiver 1:1 Assist-Media-OLED-Editor:** Original 2×-Displayhöhe (bis 8 Zeilen), dynamisches Cover-Wachstum, 1-Sekunden-Live-Spielzeitticker & 12 saisonale/weltweite Animationen (inkl. Neujahrs-Feuerwerk & Sektflasche).
-- **Multi-Datenbank Online-Cover-Matching & Jellyfin/Emby LAN-Poster:** Gestaffelte Cover-Suche (Jellyfin/Emby, Deezer, iTunes, MusicBrainz, TVMaze, Wikipedia DE→EN) inkl. Cover-Diagnose-Trace.
-- **Integrierte JSON REST-API & System-Gemini App Actions:** HTTP/JSON-Webserver auf Port `8095` für Hausautomatisierung (Home Assistant / ioBroker) + 13 native Android-AppFunctions.
-- **Komfort & 7 Sprachen:** *Bild aus / Audio-Only*-Makro, 1.-Ebene-Sleep-Timer, Sprachsteuerung, globale EPG-Suche, Headless Streaming-Modus, App-Akzentfarben, **Niederländisch (`NL`)** als 7. Sprache & verbesserte `SL4xx`-Modellerkennung.
+- **Helles / Dunkles / System-Design & authentische helle Assist-Skins:** Umschaltbares App-Theme (*Hell / Dunkel / System*), originale **silberne Classic Assist** (mattschwarzer Kopf, silberweiße Power-Taste & gebürsteter Aluminium-Korpus) sowie **graue Assist Easy** im Hellmodus.
+- **3 Hinweis-Iconsets:** Wählbar im Setup zwischen **Buddy**, **Schlicht farbig** (Loewe-os4) und dem neuen puristischen Set **Schlicht** (weiße Geräte-Zentralicons mit animierter Sanduhr und farbigem, von links nach rechts aufsteigendem Statusbalken).
+- **Cloud- & Lokal-Backup / Wiederherstellen (optional AES-256-GCM):** Übersichtliche Sichern-&-Wiederherstellen-Steuerung direkt über Google Drive, OneDrive, Nextcloud oder lokalen Speicher (inkl. TV-Profilen, Widget-/OLED-Editoren, Sprache/i18n-Overrides, Sender-Backups, eigener Logos & Gerätebilder) plus Android Auto-Backup (Google One).
+- **Verbessertes Onboarding & TV-Verwaltung:** Direkte WLAN-Suche & Sprung ins TV-Menü beim Erststart; jeder gespeicherte TV (inkl. letztem Profil) lässt sich sauber mit Bestätigungsdialog entfernen.
+- **Positions- & mehrkanaltonsicheres „Bild aus / Audio-Only“:** Deterministische `P-/HOCH`-Synchronisation am Menüende für Live-TV (Stereo & Mehrkanalton), DR+, DLNA und Radio.
+- **Interaktiver 1:1 Homescreen-Widget-Editor & Assist-Media-OLED-Editor:** Bis 8 frei belegbare OLED-Zeilen, dynamisches Cover-Wachstum, 1-Sekunden-Live-Spielzeitticker, Multi-Datenbank Cover-Matching (Jellyfin/Emby, Deezer, iTunes, MusicBrainz, TVMaze, Wikipedia DE→EN) & 12 saisonale Animationen.
+- **Integrierte JSON REST-API & System-Gemini App Actions:** HTTP/JSON-Webserver auf Port `8095` für Hausautomatisierung (Home Assistant / ioBroker / Node-RED) + 13 native Android-AppFunctions – vollständig dokumentiert im [Wiki](https://github.com/keeper161283/LoeweBuddy/wiki/REST-API-Dokumentation).
+- **7 Sprachen:** Deutsch (`DE`), Englisch (`EN`), Spanisch (`ES`), Französisch (`FR`), Italienisch (`IT`), **Niederländisch (`NL`)** & Japanisch (`JA`).
 
 ### Neue Screenshots – Beta `v1.8.13+`
 
-| Bild aus, Sleep & Sprache | 7 Sprachen, Tabs & Akzente | Buddy vs. Schlicht (os4) |
+| Bild aus, Sleep & Sprache | 7 Sprachen, Tabs & Akzente | Skins & Hinweis-Iconsets |
 | :---: | :---: | :---: |
 | <img src="./docs/assets/beta/01_beta_assist_quick_actions.png" width="220" alt="Bild aus, Sleep & Sprache" /> | <img src="./docs/assets/beta/02_beta_setup_languages_accent.png" width="220" alt="7 Sprachen & Akzentfarbe" /> | <img src="./docs/assets/beta/03_beta_skins_and_buddy_style.png" width="220" alt="Skins & Hinweis-Stil" /> |
 
@@ -58,28 +75,13 @@ Alle neuen Funktionen in Entwicklung für das nächste große Update nach `v1.5.
 
 ---
 
-## 🎬 Demo-Videos
+## 🤝 Community, Sicherheit & Weitere Dokumente
 
-### 1. DLNA-Wiedergabe & DLNA Request
-- **▶ Direkt im Browser abspielen (HTML5-Player auf GitHub Pages):**  
-  [DLNA Request Video im Web-Player öffnen](https://keeper161283.github.io/LoeweBuddy/#dlna-demo)
-- **📹 Direkt-Stream (MP4 / H.264):**  
-  [docs/DLNA Request.mp4 direkt abspielen](https://keeper161283.github.io/LoeweBuddy/docs/DLNA%20Request.mp4)
-- **⬇️ Datei im Repository:**  
-  [`docs/DLNA Request.mp4`](./docs/DLNA%20Request.mp4)
-
-### 2. Cloud- & Lokal-Backup (CloudSync)
-- **▶ Direkt im Browser abspielen (HTML5-Player auf GitHub Pages):**  
-  [CloudSync Video im Web-Player öffnen](https://keeper161283.github.io/LoeweBuddy/#cloudsync-demo)
-- **📹 Direkt-Stream (MP4 / H.264):**  
-  [docs/CloudSync.mp4 direkt abspielen](https://keeper161283.github.io/LoeweBuddy/docs/CloudSync.mp4)
-- **⬇️ Datei im Repository:**  
-  [`docs/CloudSync.mp4`](./docs/CloudSync.mp4)
-
----
-
-## 📄 Weitere Dokumente
-- [CHANGELOG.md](./CHANGELOG.md)
-- [PLAY_STORE_LISTING.md](./PLAY_STORE_LISTING.md)
-- [docs/KNOWN_ISSUES.md](./docs/KNOWN_ISSUES.md)
-- [Datenschutzerklärung / Privacy Policy (Webseite)](https://keeper161283.github.io/LoeweBuddy/privacy-policy.html)
+- [📚 GitHub Wiki (REST-API, Schnittstellen & FAQ)](https://github.com/keeper161283/LoeweBuddy/wiki)
+- [📋 CHANGELOG.md](./CHANGELOG.md)
+- [⚠️ Bekannte Hinweise (`docs/KNOWN_ISSUES.md`)](./docs/KNOWN_ISSUES.md)
+- [🤝 Mitwirken (`CONTRIBUTING.md`)](./CONTRIBUTING.md)
+- [💬 Verhaltenskodex (`CODE_OF_CONDUCT.md`)](./CODE_OF_CONDUCT.md)
+- [🛡️ Sicherheitsrichtlinie (`SECURITY.md`)](./SECURITY.md)
+- [⚖️ Lizenz (`LICENSE`)](./LICENSE) *(gilt für dieses öffentliche Dokumentations- & Community-Repository; die Android-App wird über Google Play bereitgestellt)*
+- [🔒 Datenschutzerklärung / Privacy Policy](https://keeper161283.github.io/LoeweBuddy/privacy-policy.html)

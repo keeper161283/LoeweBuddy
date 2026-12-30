@@ -1,0 +1,37 @@
+name: Feature-Wunsch (Feature Request)
+description: Schlage eine neue Funktion, ein Skin-Detail oder eine Smart-Home-Integration vor
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Ziel oder Problem soll gelöst werden?
+      description: Beschreibe kurz deinen Anwendungsfall im Alltag mit deinem Loewe TV.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Vorgeschlagene Lösung
+      description: Wie sollte die Funktion in Loewe Buddy aussehen oder über die REST-API / Widgets bedienbar sein?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Betroffener Bereich
+      options:
+        - Assist / Fernbedienung & Skins
+        - Sender, EPG & PIP
+        - DR+ Archiv & Timer
+        - DLNA / UPnP Streaming
+        - REST-API & Hausautomatisierung
+        - Homescreen-Widget & OLED-Editor
+        - Backup & Einstellungen
+        - Dokumentation / Wiki
+        - Sonstiges
+    validations:
+      required: true
