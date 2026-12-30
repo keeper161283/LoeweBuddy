@@ -61,7 +61,11 @@ Ist im Setup ein **API-Token** hinterlegt, verlangen alle Endpunkte (außer `/`,
 | `GET` | `/api/v1/tvs/{apiId}/channels` | – | Gecachte Senderliste (bis 200 Sender inkl. `number`, `name`, `locator`) |
 | `POST\|GET` | `/api/v1/tvs/{apiId}/channel/{query}` | Kanalnummer oder Name (auch `?q=` oder JSON `{"q":"..."}`) | Direkter Senderwechsel (z. B. `1`, `ZDF`, `Das%20Erste`) |
 | `POST\|GET` | `/api/v1/tvs/{apiId}/action/{name}` | Siehe Aktions-Tabelle unten | Ausführen einer vordefinierten Schnellaktion |
-| `POST\|GET` | `/api/v1/tvs/{apiId}/volume/{level}` | `0..99` (auch `?level=`) | Direkte Lautstärke in Prozent setzen |
+| `POST\|GET` | `/api/v1/tvs/{apiId}/volume/{level}` | `0..99` (auch `?level=`, akzeptiert Loxone `<v>` wie `25.0`) | Direkte Lautstärke in Prozent setzen |
+| `POST\|GET` | `/api/v1/tvs/{apiId}/volume-delta/{delta}` | `-50..+50` (z. B. `5`, `-5`, `<v.0>`) | Exakte relative Lautstärkeänderung |
+| `POST\|GET` | `/api/v1/tvs/{apiId}/recording/{mode}` | `start` \| `stop` \| `current` | DR+-Sofortaufnahme starten, beenden oder aktuelle EPG-Sendung programmieren |
+| `POST\|GET` | `/api/v1/tvs/{apiId}/record-epg` | `?program=...&channel=...` | Nächsten EPG-Treffer suchen & DR+-Timer programmieren |
+| `POST\|GET` | `/api/v1/tvs/{apiId}/pin` | optional `?code=1234` | Hinterlegte Pay-TV-/Sky-Jugendschutz-PIN einmalig sicher bestätigen |
 | `POST\|GET` | `/api/v1/tvs/{apiId}/sleep/{minutes}` | `15..120` oder `off`/`aus`/`0`/`cancel` | Echten TV-Sleep-Timer setzen oder abbrechen |
 | `POST\|GET` | `/api/v1/tvs/{apiId}/key/{rcCode}` | Ganzzahl (z. B. `64`, `73`, `88`) | Beliebigen Loewe RC-Tastencode (`l2700`) injizieren |
 | `POST\|GET` | `/api/v1/tvs/{apiId}/wol` | – | Wake-on-LAN Magic Packet an die hinterlegte MAC senden |
@@ -205,7 +209,26 @@ httpPost(
 - **Return:** *a parsed JSON object*
 - Beispiel `msg.payload`: `"Schalte auf Das Erste"` oder `"Lautstärke 20"` oder `"Bild aus"`
 
-### Loxone (Virtueller Ausgang)
+### Loxone Miniserver (inkl. Google Home / Gemini Sprachsteuerung!)
+
+Für **Loxone Config** stehen zwei fertige, direkt importierbare XML-Vorlagen bereit (*Peripherie → Virtuelle Ausgänge / Virtuelle Eingänge → Vorlage importieren*):
+
+- 📥 **[VO_LoeweBuddy.xml](../templates/loxone/VO_LoeweBuddy.xml)** *(Virtueller Ausgang – alle TV-Befehle inkl. `<v.0>` Lautstärke, ±5, Bild aus, Aufnahme, Jugendschutz-PIN & Türklingel-OSD)*
+- 📥 **[VI_LoeweBuddy.xml](../templates/loxone/VI_LoeweBuddy.xml)** *(Virtueller HTTP-Eingang – Live-Status alle 15 s über die Loxone-optimierten Zahlenfelder `"poweredOnNum":\v`, `"volume":\v`, `"mutedNum":\v`, `"recordingNum":\v`)*
+
+#### Schritt-für-Schritt: *„Hey Google, …“* (Gemini) über Loxone einrichten
+1. **Loewe Buddy REST-API aktivieren** (*Setup → Komfort → Lokale JSON REST-API*, feste IP im Router vergeben, z. B. `192.168.178.50:8095`).
+2. **Vorlagen in Loxone Config importieren** (`VO_LoeweBuddy.xml` und `VI_LoeweBuddy.xml`) und darin IP-Adresse, TV-`apiId` (`wohnzimmer`) sowie ggf. `?token=DEIN_TOKEN` anpassen.
+3. **Bausteine für Google Home / Gemini freigeben** (im Raum *Wohnzimmer*, Option *Visualisierung / Sprachsteuerung → Google Home* aktivieren):
+   - **Lautstärke (`0–99 %`):** Einen **Dimmer** (oder analogen Schieberegler) namens **`Loewe Lautstärke`** anlegen und `AQ` (`0–99`) auf **`VO: Lautstärke setzen (0-99)`** (`/volume/<v.0>`) legen → *„Hey Google, stell Loewe Lautstärke auf 25 Prozent“*.
+   - **Ein / Aus:** Einen **Schalter** **`Loewe Fernseher`** mit **`VO: TV Ein (WOL + Power On)`** (`Ein`: `/voice?q=Fernseher+einschalten`, `Aus`: `/action/power_off`) verbinden → *„Hey Google, schalte Loewe Fernseher ein / aus“*.
+   - **Bild aus / Jugendschutz / Aufnahme:** Jeweils als Schalter/Taster mit **`VO: Bild aus`** (`/action/screen_off`), **`VO: Jugendschutz-PIN bestätigen`** (`/pin`) und **`VO: Aufnahme starten / stoppen`** (`/recording/start` & `/recording/stop`) verknüpfen.
+4. **Bonus-Automationen:**
+   - **Loxone Intercom / Türklingel:** Klingel-Eingang → `VO: OSD Türklingel-Hinweis` (`/osd?text=Es+klingelt+an+der+Haustuer`) + optional Mute.
+   - **Abwesenheit / Zentral Aus:** Zentralbaustein → `VO: TV Aus (Standby)`.
+5. **In den Miniserver speichern** und in Google Home *„Hey Google, synchronisiere meine Geräte“* sagen – ab sofort steuert Gemini deinen Loewe TV nativ auf Deutsch über Loxone!
+
+**Manuelle Kurzkonfiguration (falls ohne Vorlage):**
 - **Adresse:** `http://192.168.178.50:8095`
 - **Befehl bei EIN:** `/api/v1/tvs/wohnzimmer/action/screen_off?token=DEIN_TOKEN`
 - **HTTP-Methode:** `GET` (oder `POST`)

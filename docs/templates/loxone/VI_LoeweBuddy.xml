@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VirtualInHttp Title="Loewe Buddy TV Status (Wohnzimmer)" Comment="IP/Port, apiId (wohnzimmer) und optional ?token=DEIN_TOKEN anpassen" Address="http://192.168.178.50:8095/api/v1/tvs/wohnzimmer/status" PollingTime="15">
+	<Info templateType="2" minVersion="12000000"/>
+	<VirtualInHttpCmd Title="Loewe Power (0/1)" Comment="1 = TV Ein, 0 = Standby" Check="&quot;poweredOnNum&quot;:\v" Signed="false" Analog="true" SourceValLow="0" DestValLow="0" SourceValHigh="1" DestValHigh="1" DefVal="0" MinVal="0" MaxVal="1"/>
+	<VirtualInHttpCmd Title="Loewe Lautstärke (0-99)" Comment="Aktuelle TV-Lautstärke in Prozent" Check="&quot;volume&quot;:\v" Signed="false" Analog="true" SourceValLow="0" DestValLow="0" SourceValHigh="99" DestValHigh="99" DefVal="0" MinVal="0" MaxVal="99"/>
+	<VirtualInHttpCmd Title="Loewe Stumm (0/1)" Comment="1 = Mute aktiv, 0 = Ton an" Check="&quot;mutedNum&quot;:\v" Signed="false" Analog="true" SourceValLow="0" DestValLow="0" SourceValHigh="1" DestValHigh="1" DefVal="0" MinVal="0" MaxVal="1"/>
+	<VirtualInHttpCmd Title="Loewe DR+ Aufnahme aktiv (0/1)" Comment="1 = Aufnahme läuft, 0 = keine Aufnahme" Check="&quot;recordingNum&quot;:\v" Signed="false" Analog="true" SourceValLow="0" DestValLow="0" SourceValHigh="1" DestValHigh="1" DefVal="0" MinVal="0" MaxVal="1"/>
+</VirtualInHttp>
