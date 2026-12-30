@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/Google%20Play-Release%20v1.8.13-3fb950?style=flat-square" alt="Release v1.8.13" />
   <img src="https://img.shields.io/badge/Beta-v1.8.14%2B-f0b429?style=flat-square" alt="Beta v1.8.14+" />
   <img src="https://img.shields.io/badge/Heimnetz-100%25%20Lokal-6cb4ee?style=flat-square" alt="100% Lokal" />
-  <a href="https://github.com/keeper161283/LoeweBuddy/wiki"><img src="https://img.shields.io/badge/Wiki-REST--API%20%26%20Schnittstellen-1f6feb?style=flat-square" alt="Wiki" /></a>
+  <a href="./docs/wiki/Home.md"><img src="https://img.shields.io/badge/Wiki-REST--API%20%26%20Schnittstellen-1f6feb?style=flat-square" alt="Wiki" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT%20(Docs)-lightgrey?style=flat-square" alt="License MIT" /></a>
 </p>
 
@@ -18,7 +18,7 @@ Unabhängige, werbefreie Heimnetz-Companion-App für klassische und moderne **Lo
 https://keeper161283.github.io/LoeweBuddy/
 
 📚 **Wiki & Technische Dokumentation (REST-API, Schnittstellen, Protokolle & FAQ):**  
-https://github.com/keeper161283/LoeweBuddy/wiki
+[Wiki-Startseite öffnen (`docs/wiki/Home.md`)](./docs/wiki/Home.md)
 
 🔒 **Datenschutzerklärung / Privacy Policy (Play-Store-URL):**  
 https://keeper161283.github.io/LoeweBuddy/privacy-policy.html
@@ -27,16 +27,16 @@ https://keeper161283.github.io/LoeweBuddy/privacy-policy.html
 
 ## 📚 Dokumentation im Wiki
 
-Die vollständige technische Dokumentation ist strukturiert im **[GitHub Wiki](https://github.com/keeper161283/LoeweBuddy/wiki)** gepflegt:
+Die vollständige technische Dokumentation ist direkt und ohne Umwege im **[Wiki (`docs/wiki/`)](./docs/wiki/Home.md)** verlinkt:
 
 | Wiki-Seite | Inhalt |
 | --- | --- |
-| **[🏠 Startseite (Home)](https://github.com/keeper161283/LoeweBuddy/wiki)** | Überblick, Architektur & Schnellstart |
-| **[🔌 REST-API-Dokumentation](https://github.com/keeper161283/LoeweBuddy/wiki/REST-API-Dokumentation)** | Alle HTTP/JSON-Endpunkte (Port `8095`), Bearer-Token-Auth, RC-Code-Tabelle & fertige Beispiele für **Home Assistant, ioBroker, Node-RED, Loxone & cURL** |
-| **[🧩 Schnittstellen & Protokolle](https://github.com/keeper161283/LoeweBuddy/wiki/Schnittstellen-und-Protokolle)** | Loewe SOAP/XML (Port `905`), UPnP/DLNA/DMS, DIAL, Wake-on-LAN, Android AppFunctions, Backup-Format (`AES-256-GCM`) & **Chassis-Kompatibilitätsmatrix (`SL1xx`–`SL5xx`, `MB180`, `SL7xx+`)** |
-| **[🚀 Installation & Ersteinrichtung](https://github.com/keeper161283/LoeweBuddy/wiki/Installation-und-Ersteinrichtung)** | Direkte WLAN-Suche beim Erststart, Kopplung, Multi-TV-Verwaltung, Themes (*Hell/Dunkel/System*), Skins & 3 Hinweis-Iconsets |
-| **[☁️ Backup & Wiederherstellung](https://github.com/keeper161283/LoeweBuddy/wiki/Backup-und-Wiederherstellung)** | Cloud- & Lokal-Backup (Google Drive, OneDrive, Nextcloud, Lokal) & Google One Auto-Backup |
-| **[❓ FAQ & Fehlerbehebung](https://github.com/keeper161283/LoeweBuddy/wiki/FAQ-und-Fehlerbehebung)** | Lösungen zu *Bild aus / Audio-Only*, Wake-on-LAN, MB180, Sat-PIP, EPG & Diagnose |
+| **[🏠 Startseite (Home)](./docs/wiki/Home.md)** | Überblick, Architektur & Schnellstart |
+| **[🔌 REST-API-Dokumentation](./docs/wiki/REST-API-Dokumentation.md)** | Alle HTTP/JSON-Endpunkte (Port `8095`), Bearer-Token-Auth, RC-Code-Tabelle & fertige Beispiele für **Home Assistant, ioBroker, Node-RED, Loxone & cURL** |
+| **[🧩 Schnittstellen & Protokolle](./docs/wiki/Schnittstellen-und-Protokolle.md)** | Loewe SOAP/XML (Port `905`), UPnP/DLNA/DMS, DIAL, Wake-on-LAN, Android AppFunctions, Backup-Format (`AES-256-GCM`) & **Chassis-Kompatibilitätsmatrix (`SL1xx`–`SL5xx`, `MB180`, `SL7xx+`)** |
+| **[🚀 Installation & Ersteinrichtung](./docs/wiki/Installation-und-Ersteinrichtung.md)** | Direkte WLAN-Suche beim Erststart, Kopplung, Multi-TV-Verwaltung, Themes (*Hell/Dunkel/System*), Skins & 3 Hinweis-Iconsets |
+| **[☁️ Backup & Wiederherstellung](./docs/wiki/Backup-und-Wiederherstellung.md)** | Cloud- & Lokal-Backup (Google Drive, OneDrive, Nextcloud, Lokal) & Google One Auto-Backup |
+| **[❓ FAQ & Fehlerbehebung](./docs/wiki/FAQ-und-Fehlerbehebung.md)** | Lösungen zu *Bild aus / Audio-Only*, Wake-on-LAN, MB180, Sat-PIP, EPG & Diagnose |
 
 ---
 
@@ -48,7 +48,7 @@ Vollständiger Funktionsumfang des aktuellen Releases **`v1.8.13` (Build `10813`
 - **Positions- & mehrkanaltonsicheres „Bild aus / Audio-Only“:** Deterministische `P−/HOCH`-Synchronisation am Menüende für Live-TV (Stereo & Mehrkanalton), DR+, DLNA und Radio, plus 1.-Ebene-Sleep-Timer & In-App-Sprachsteuerung.
 - **Cloud- & Lokal-Backup (optional AES-256-GCM):** Android Cloud Auto-Backup (Google One) + portables ZIP-Komplett-Backup für Google Drive, OneDrive, Nextcloud oder Lokal (inkl. TV-Profilen, Widget-/OLED-Editoren, Sprache/i18n-Overrides, Sender-Backups, eigener Logos & Gerätebilder).
 - **Interaktiver 1:1 Homescreen-Widget- & Assist-Media-OLED-Editor:** Natives Fernbedienungs- & EPG-Widget (5 Haupttasten, 2 Slots), 8-zeiliges OLED-Display mit dynamischem Cover-Wachstum, 1-Sekunden-Live-Spielzeitticker, Multi-Datenbank Cover-Matching (*Jellyfin/Emby LAN, Deezer, iTunes, MusicBrainz, TVMaze, Wikipedia DE→EN*) & 12 saisonale Animationen (inkl. Neujahrs-Feuerwerk & Sektflasche).
-- **Integrierte JSON REST-API & System-Gemini App Actions:** Lokaler HTTP/JSON-Webserver (Port `8095`) für Home Assistant, ioBroker, Node-RED & Loxone + 13 native Android-AppFunctions – vollständig dokumentiert im [Wiki](https://github.com/keeper161283/LoeweBuddy/wiki/REST-API-Dokumentation).
+- **Integrierte JSON REST-API & System-Gemini App Actions:** Lokaler HTTP/JSON-Webserver (Port `8095`) für Home Assistant, ioBroker, Node-RED & Loxone + 13 native Android-AppFunctions – vollständig dokumentiert im [Wiki](./docs/wiki/REST-API-Dokumentation.md).
 - **2-Tab-Status & OSD, Senderlisten/PIP/EPG, DR+ & DLNA:** OSD-Nachrichten, Live-Settings, Live-TV-Stream aufs Handy, exklusive PIP-Steuerung, DR+ Follow Me & Share, Hintergrund-DMS, MB180 MediaHome, App-Akzentfarben & **7 Sprachen** (`DE`, `EN`, `ES`, `FR`, `IT`, `NL`, `JA`).
 
 ### Screenshots – Release `v1.8.13`
@@ -85,7 +85,7 @@ Neue Funktionen in aktiver Entwicklung für das nächste Update oberhalb von `v1
 
 ## 🤝 Community, Sicherheit & Weitere Dokumente
 
-- [📚 GitHub Wiki (REST-API, Schnittstellen & FAQ)](https://github.com/keeper161283/LoeweBuddy/wiki)
+- [📚 Wiki & Technische Dokumentation (REST-API, Schnittstellen & FAQ)](./docs/wiki/Home.md)
 - [📋 CHANGELOG.md](./CHANGELOG.md)
 - [⚠️ Bekannte Hinweise (`docs/KNOWN_ISSUES.md`)](./docs/KNOWN_ISSUES.md)
 - [🤝 Mitwirken (`CONTRIBUTING.md`)](./CONTRIBUTING.md)

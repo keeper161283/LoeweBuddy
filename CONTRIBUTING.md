@@ -10,7 +10,7 @@ Dieses öffentliche Repository dient als zentrale Anlaufstelle für **Dokumentat
 ## Wie du helfen kannst
 
 ### 1. Fehler melden (Bug Report)
-Bitte prüfe vorab die [bekannten Hinweise (`docs/KNOWN_ISSUES.md`)](./docs/KNOWN_ISSUES.md) und das [Wiki](https://github.com/keeper161283/LoeweBuddy/wiki).  
+Bitte prüfe vorab die [bekannten Hinweise (`docs/KNOWN_ISSUES.md`)](./docs/KNOWN_ISSUES.md) und das [Wiki (`docs/wiki/Home.md`)](./docs/wiki/Home.md).  
 Nutze anschließend die Vorlage **[Fehlerbericht (Bug Report)](https://github.com/keeper161283/LoeweBuddy/issues/new?template=bug_report.yml)** und gib möglichst folgende Angaben mit an:
 - **App-Version** (z. B. `v1.5.0` oder `v1.8.13`)
 - **Loewe TV-Modell, Chassis & Software-Version** (z. B. *Reference 85, SL420, FW 5.4.6.0*)
