@@ -2,6 +2,15 @@
 
 Alle nennenswerten Änderungen an **Loewe Buddy** (`de.community.tvbuddy`) orientieren sich an [Semantic Versioning](https://semver.org/).
 
+## [1.8.13] – 2026-12-30 (Build 10813 – Cloud-/Lokal-Backup, positions- & mehrkanaltonsicheres „Bild aus“, OLED-Cover- & Modellerkennungs-Fixes)
+### Hinzugefügt
+- **App-Einstellungen Backup & Restore (Cloud + lokal):** Vollständige Sicherung & Wiederherstellung aller TV-Profile, OLED-, Widget-, Sprach-, Senderlogo-, Gerätebild-, Sendertabellen- und Verlaufseinstellungen – wahlweise automatisch über **Android Cloud Auto-Backup** oder lokal als **AES-256-GCM-verschlüsselte** Datei inkl. sofortiger Widget-Synchronisation.
+
+### Behoben
+- **Positions- & mehrkanaltonsicheres „Bild aus“-Makro:** Im Live-TV und bei DR+-Wiedergabe synchronisiert eine deterministische `P-/HOCH`-Sequenz die gemerkte Menüposition immer sicher auf den letzten Eintrag (*Weitere Einstellungen*) und fährt von unten direkt auf „Bild aus“ (`3× HOCH` im Live-TV, `1× HOCH` bei DR+, `2× HOCH` bei DLNA) – unabhängig von gemerkter Position, Kanalwechsel oder fehlenden Mehrkanalton-/Untertitel-Einträgen.
+- **Zuverlässige Aktualisierung von Cover & Senderlogo im Assist-Media-OLED:** Veraltete AwoX-DLNA-`PLAYING`-Standbilder blockieren Live-TV nicht mehr, EPG-Sendungswechsel aktualisieren das OLED-Cover automatisch im 30s-Takt, TV-Senderlogos dienen als direkter Fallback und fehlgeschlagene Cover-Lookups werden nicht mehr dauerhaft blockiert.
+- **TV-Modellerkennung & Geräte-Edit-Karte:** Chassis-Namen (z. B. `SL420` über DIAL) überschreiben erkannte Modellnamen (z. B. *Loewe Reference 85*) bei Neuanlage nicht mehr; korrigierte UPnP-`/happy`-Abfragen, bereinigte synthetische UPnP-Seriennummern und Schnell-Chips für Artikelnummern-Präfixe.
+
 ## [1.8.12] – 2026-12-30 (Build 10812 – Neujahrs-Raketenfeuerwerk & aufploppende Sektflasche im Assist-Media-OLED)
 ### Hinzugefügt
 - **Dynamische Neujahrs-Animationen erweitert:** In den interaktiven OLED-Choreografien zündet die Silvester-Rakete nun zwischendurch mehrfarbige **Feuerwerks-Explosionen** quer über das Display und an den Party-/Sekt-Stationen **ploppt eine dunkelgrün-goldene Sektflasche auf** (mit Wackeln, Druckring, fliegendem Korken & sprudelnder Champagner-Bläschenfontäne).

@@ -36,7 +36,7 @@ Offizieller Play-Store-Release-Stand:
 
 ---
 
-## 🧪 Beta / Vorschau `v1.8.12+` *(Aktueller Entwicklungsstand)*
+## 🧪 Beta / Vorschau `v1.8.13+` *(Aktueller Entwicklungsstand)*
 
 Alle neuen Funktionen in Entwicklung für das nächste große Update nach `v1.5.0`:
 - **Cloud- & Lokal-Backup (optional AES-256-GCM):** Android Cloud Auto-Backup (Google One) + portables ZIP-Komplett-Backup für Google Drive, OneDrive, Nextcloud oder Lokal (inkl. aller TV-Profile, Widget-/OLED-Editoren, Sprache/i18n-Overrides, Sender-Backups, eigener Logos & Gerätebilder).
@@ -46,7 +46,7 @@ Alle neuen Funktionen in Entwicklung für das nächste große Update nach `v1.5.
 - **Integrierte JSON REST-API & System-Gemini App Actions:** HTTP/JSON-Webserver auf Port `8095` für Hausautomatisierung (Home Assistant / ioBroker) + 13 native Android-AppFunctions.
 - **Komfort & 7 Sprachen:** *Bild aus / Audio-Only*-Makro, 1.-Ebene-Sleep-Timer, Sprachsteuerung, globale EPG-Suche, Headless Streaming-Modus, App-Akzentfarben, **Niederländisch (`NL`)** als 7. Sprache & verbesserte `SL4xx`-Modellerkennung.
 
-### Neue Screenshots – Beta `v1.8.12+`
+### Neue Screenshots – Beta `v1.8.13+`
 
 | Bild aus, Sleep & Sprache | 7 Sprachen, Tabs & Akzente | Buddy vs. Schlicht (os4) |
 | :---: | :---: | :---: |
@@ -58,14 +58,23 @@ Alle neuen Funktionen in Entwicklung für das nächste große Update nach `v1.5.
 
 ---
 
-## 🎬 Demo-Video: DLNA-Wiedergabe & DLNA Request
+## 🎬 Demo-Videos
 
+### 1. DLNA-Wiedergabe & DLNA Request
 - **▶ Direkt im Browser abspielen (HTML5-Player auf GitHub Pages):**  
   [DLNA Request Video im Web-Player öffnen](https://keeper161283.github.io/LoeweBuddy/#dlna-demo)
 - **📹 Direkt-Stream (MP4 / H.264):**  
   [docs/DLNA Request.mp4 direkt abspielen](https://keeper161283.github.io/LoeweBuddy/docs/DLNA%20Request.mp4)
 - **⬇️ Datei im Repository:**  
   [`docs/DLNA Request.mp4`](./docs/DLNA%20Request.mp4)
+
+### 2. Cloud- & Lokal-Backup (CloudSync)
+- **▶ Direkt im Browser abspielen (HTML5-Player auf GitHub Pages):**  
+  [CloudSync Video im Web-Player öffnen](https://keeper161283.github.io/LoeweBuddy/#cloudsync-demo)
+- **📹 Direkt-Stream (MP4 / H.264):**  
+  [docs/CloudSync.mp4 direkt abspielen](https://keeper161283.github.io/LoeweBuddy/docs/CloudSync.mp4)
+- **⬇️ Datei im Repository:**  
+  [`docs/CloudSync.mp4`](./docs/CloudSync.mp4)
 
 ---
 
