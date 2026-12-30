@@ -3,68 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Loewe Buddy – TV Companion</title>
+  <title>Loewe Buddy – TV Companion (Release v1.5.0 &amp; Beta v1.8.12+)</title>
   <style>
     :root {
       --bg: #0c1015;
-      --surface: #151c24;
+      --surface: #141b23;
+      --card: #1a232e;
       --border: #263240;
       --text: #e6edf3;
       --muted: #9aa7b5;
       --accent: #6cb4ee;
       --ok: #3fb950;
+      --beta: #f0b429;
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f6f8fa;
-        --surface: #ffffff;
-        --border: #d0d7de;
-        --text: #1f2328;
-        --muted: #59636e;
-        --accent: #0969da;
-        --ok: #1a7f37;
-      }
-    }
+    * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
       margin: 0;
-      padding: 32px 16px 64px;
+      padding: 24px 16px 72px;
     }
     main {
-      max-width: 820px;
+      max-width: 1040px;
       margin: 0 auto;
+    }
+    .hero {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 32px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 28px;
     }
-    h1 { margin-top: 8px; margin-bottom: 6px; font-size: 1.85rem; }
-    h2 { margin-top: 24px; margin-bottom: 10px; font-size: 1.25rem; }
-    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .hero-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-body {
+      padding: 24px 28px 28px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 4px; font-size: 1.85rem; letter-spacing: 0.2px; }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .meta { color: var(--muted); font-size: 0.95rem; margin: 4px 0 14px; }
     .badge {
       display: inline-block;
-      font-size: 0.8rem;
-      padding: 2px 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 2px 9px;
       border: 1px solid var(--accent);
       color: var(--accent);
-      border-radius: 4px;
-      margin-right: 6px;
+      border-radius: 3px;
+      text-transform: uppercase;
     }
-    .badge-ok {
-      border-color: var(--ok);
-      color: var(--ok);
+    .badge-ok { border-color: var(--ok); color: var(--ok); }
+    .badge-beta { border-color: var(--beta); color: var(--beta); }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
     }
     .btn {
       display: inline-block;
-      margin-top: 10px;
-      margin-right: 10px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       background: var(--accent);
       color: #0c1015;
       font-weight: 600;
+      font-size: 0.9rem;
       text-decoration: none;
       border-radius: 4px;
     }
@@ -72,6 +100,75 @@
       background: transparent;
       color: var(--accent);
       border: 1px solid var(--accent);
+    }
+    .btn-beta {
+      background: transparent;
+      color: var(--beta);
+      border: 1px solid var(--beta);
+    }
+    section.panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 26px 28px 30px;
+      margin-bottom: 26px;
+    }
+    section.panel-beta {
+      border-color: rgba(240, 180, 41, 0.45);
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 4px;
+    }
+    .feature-card strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+    .feature-card span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    figure.shot {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    figure.shot:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    figure.shot img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      background: #0c1015;
+    }
+    figure.shot figcaption {
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
     }
     .video-wrap {
       margin-top: 12px;
@@ -86,29 +183,187 @@
       max-height: 70vh;
       background: #000;
     }
-    hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
-    footer { color: var(--muted); font-size: 0.85rem; margin-top: 24px; }
+    footer {
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--accent); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 12, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      z-index: 9999;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
 <main>
-  <div>
-    <span class="badge">de.community.tvbuddy</span>
-    <span class="badge badge-ok">100 % Lokal · Kein Tracking</span>
-  </div>
-  <h1>Loewe Buddy – TV Companion</h1>
-  <p class="meta">Unabhängige Community-Companion-App für Loewe Fernseher (SL1xx–SL5xx &amp; MB180) im lokalen Heimnetz.</p>
+  <!-- HERO -->
+  <header class="hero">
+    <img class="hero-banner" src="./docs/assets/feature_graphic_1024x500.png" alt="Loewe Buddy – TV Companion Banner" />
+    <div class="hero-body">
+      <div class="hero-top">
+        <img class="app-icon" src="./docs/assets/app_icon_512x512.png" alt="Loewe Buddy App Icon" />
+        <div>
+          <div style="margin-bottom: 6px;">
+            <span class="badge">de.community.tvbuddy</span>
+            <span class="badge badge-ok">Release v1.5.0 · Play Store</span>
+            <span class="badge badge-beta">Beta v1.8.12+</span>
+          </div>
+          <h1>Loewe Buddy – TV Companion</h1>
+        </div>
+      </div>
+      <p class="meta">
+        Schnelle, werbefreie Heimnetz-Companion-App für klassische und moderne Loewe Fernseher (SL1xx–SL5xx &amp; MB180) – 100 % lokal, kein Tracking, kein Konto.
+      </p>
+      <div class="nav-row">
+        <a class="btn" href="#release-1-5-0">Release v1.5.0 (Play Store)</a>
+        <a class="btn btn-beta" href="#beta">Beta v1.8.12+ (Neuheiten)</a>
+        <a class="btn btn-secondary" href="#dlna-demo">DLNA Demo-Video</a>
+        <a class="btn btn-secondary" href="./privacy-policy.html">Datenschutzerklärung</a>
+        <a class="btn btn-secondary" href="https://github.com/keeper161283/LoeweBuddy">GitHub Repo</a>
+      </div>
+    </div>
+  </header>
 
-  <p>
-    <a class="btn" href="./privacy-policy.html">Datenschutzerklärung / Privacy Policy</a>
-    <a class="btn btn-secondary" href="https://github.com/keeper161283/LoeweBuddy">GitHub Repository</a>
-  </p>
+  <!-- SECTION 1: RELEASE v1.5.0 -->
+  <section id="release-1-5-0" class="panel">
+    <h2>
+      <span>Release v1.5.0</span>
+      <span class="badge badge-ok">Google Play eingereicht</span>
+    </h2>
+    <p class="meta">
+      Offizieller Play-Store-Release-Stand mit 4 originalgetreuen Fernbedienungs-Skins, Multi-TV-Verwaltung, Loewe Remote API v1.0.47 (OSD-Nachrichten &amp; Live-Settings), exklusivem PIP, DR+ Follow Me &amp; Share, EPG-Zeitleiste und lokalem DLNA-Medienserver.
+    </p>
 
-  <hr />
+    <div class="features">
+      <div class="feature-card">
+        <strong>4 Fernbedienungs-Skins (1:1)</strong>
+        <span>Classic Assist, Assist Media (OLED), Assist Easy &amp; Loewe Remote (SL7) inkl. HDMI-CEC &amp; Querformat.</span>
+      </div>
+      <div class="feature-card">
+        <strong>Multi-TV &amp; klassische Hardware</strong>
+        <span>SL1xx–SL5xx, MB180 (Reference, Connect, Art, bild 1–9, bild v) sowie MediaVision, SoundVision &amp; MediaCenter.</span>
+      </div>
+      <div class="feature-card">
+        <strong>2-Tab-Status &amp; OSD-Steuerung</strong>
+        <span>OSD-Nachrichten am TV anzeigen, Live-Settings (WOL, WolInteractive, Multiroom, Ton/UT), Volumes &amp; Kindersicherung.</span>
+      </div>
+      <div class="feature-card">
+        <strong>Senderliste, PIP &amp; EPG-Zeitleiste</strong>
+        <span>Live-TV-Stream aufs Handy, Bild-in-Bild (PIP) mit DLNA-Schutz, Favoriten-Editor, Backup &amp; Mobile-Recording-Timer.</span>
+      </div>
+      <div class="feature-card">
+        <strong>DR+ Archiv, Follow Me &amp; Share</strong>
+        <span>HDD-Kapazitätsbalken, Archiv-Streaming, nahtlose Übergabe an andere Loewe TVs im Heimnetz.</span>
+      </div>
+      <div class="feature-card">
+        <strong>DLNA Streaming &amp; 6 Sprachen</strong>
+        <span>Hintergrund-DMS für Fotos/Videos/Musik, MB180 MediaHome, DE/EN/ES/FR/IT/JA + Lokalisierungseditor.</span>
+      </div>
+    </div>
 
-  <section id="dlna-demo">
+    <h3 style="margin: 14px 0 4px; font-size: 1.05rem;">Screenshots – Release v1.5.0 <span style="color: var(--muted); font-weight: 400; font-size: 0.85rem;">(zum Vergrößern antippen)</span></h3>
+    <div class="gallery">
+      <figure class="shot"><img src="./docs/assets/release-1.5.0/01_remote_assist_media_1080x1920.png" alt="Assist Media OLED" loading="lazy" /><figcaption>1 · Assist Media OLED</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/release-1.5.0/02_remote_sl7_1080x1920.png" alt="Loewe Remote SL7" loading="lazy" /><figcaption>2 · Loewe Remote SL7</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/release-1.5.0/03_channels_and_pip_1080x1920.png" alt="Senderliste & PIP" loading="lazy" /><figcaption>3 · Senderliste, Logos &amp; PIP</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/release-1.5.0/04_epg_timeline_1080x1920.png" alt="EPG Zeitleiste" loading="lazy" /><figcaption>4 · EPG-Zeitleiste</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/release-1.5.0/05_dr_plus_archive_1080x1920.png" alt="DR+ Archiv & HDD" loading="lazy" /><figcaption>5 · DR+ Archiv &amp; HDD</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/release-1.5.0/06_dr_plus_follow_me_share_1080x1920.png" alt="DR+ Follow Me & Share" loading="lazy" /><figcaption>6 · DR+ Follow Me &amp; Share</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/release-1.5.0/07_tv_control_osd_settings_1080x1920.png" alt="TV-Steuerung & OSD" loading="lazy" /><figcaption>7 · OSD &amp; Live-Settings</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/release-1.5.0/08_multi_tv_overview_1080x1920.png" alt="Multi-TV & WOL" loading="lazy" /><figcaption>8 · Multi-TV &amp; Wake-on-LAN</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- SECTION 2: BETA v1.8.12+ -->
+  <section id="beta" class="panel panel-beta">
+    <h2>
+      <span>Beta / Vorschau – v1.8.12+</span>
+      <span class="badge badge-beta">Aktueller Entwicklungsstand</span>
+    </h2>
+    <p class="meta">
+      Vorschau auf das nächste große Funktions-Update nach v1.5.0 – bereits getestet auf aktueller Android-Hardware (Samsung S26 / Android 17 &amp; Loewe Reference 85 SL420).
+    </p>
+
+    <div class="features">
+      <div class="feature-card">
+        <strong>Cloud- &amp; Lokal-Backup (AES-256-GCM)</strong>
+        <span>Android Cloud Auto-Backup (Google One) + manuelles Komplett-Archiv (Google Drive, OneDrive, Nextcloud, Lokal) inkl. aller TVs, Widget-/OLED-Editoren, Logos, Gerätebilder &amp; Sprach-Overrides.</span>
+      </div>
+      <div class="feature-card">
+        <strong>1:1 Homescreen-Widget-Editor &amp; EPG-Widget</strong>
+        <span>Natives Android-Fernbedienungs- &amp; EPG-Widget mit 5 frei belegbaren Haupttasten, 2 Slots und direkter 1:1-Live-Vorschau im Setup.</span>
+      </div>
+      <div class="feature-card">
+        <strong>1:1 Assist-Media-OLED-Editor (bis 8 Zeilen)</strong>
+        <span>Original 2×-OLED-Höhe, dynamisches Cover-Wachstum, 1-Sekunden-Live-Spielzeitticker &amp; 12 saisonale/weltweite Animationen.</span>
+      </div>
+      <div class="feature-card">
+        <strong>Multi-DB Online-Cover &amp; Jellyfin-Poster</strong>
+        <span>Automatische Cover-Suche (Jellyfin/Emby LAN, Deezer, iTunes, MusicBrainz, TVMaze, Wikipedia DE→EN) inkl. Cover-Diagnose-Trace.</span>
+      </div>
+      <div class="feature-card">
+        <strong>JSON REST-API &amp; Gemini App Actions</strong>
+        <span>Integrierter HTTP/JSON-Webserver (Port 8095) für Home Assistant / ioBroker sowie 13 native Android-AppFunctions für Sprachsteuerung.</span>
+      </div>
+      <div class="feature-card">
+        <strong>Komfort, 7 Sprachen &amp; SL4xx-Erkennung</strong>
+        <span>Bild-aus/Audio-Only-Makro, 1.-Ebene-Sleep-Timer, globale EPG-Suche, Headless Streaming, Niederländisch (7. Sprache), App-Akzentfarben &amp; korrigierte SL4xx-Modellerkennung.</span>
+      </div>
+    </div>
+
+    <h3 style="margin: 14px 0 4px; font-size: 1.05rem;">Neue Screenshots – Beta v1.8.12+ <span style="color: var(--muted); font-weight: 400; font-size: 0.85rem;">(zum Vergrößern antippen)</span></h3>
+    <div class="gallery">
+      <figure class="shot"><img src="./docs/assets/beta/01_beta_assist_quick_actions.png" alt="Beta Komfort: Bild aus, Sleep & Sprache" loading="lazy" /><figcaption>Beta 1 · Bild aus, Sleep &amp; Sprache</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/beta/02_beta_setup_languages_accent.png" alt="Beta Setup: 7 Sprachen & Akzentfarbe" loading="lazy" /><figcaption>Beta 2 · 7 Sprachen, Tabs &amp; Akzente</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/beta/03_beta_skins_and_buddy_style.png" alt="Beta: Skins & Loewe-os4 Hinweis-Stil" loading="lazy" /><figcaption>Beta 3 · Buddy vs. Schlicht (os4)</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/beta/04_beta_audio_only_and_widgets.png" alt="Beta: Audio-Only & Widget-Editor" loading="lazy" /><figcaption>Beta 4 · Audio-Only &amp; Widget-Setup</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/beta/05_beta_widget_preview_rest_api.png" alt="Beta: 1:1 Widget-Editor & REST-API" loading="lazy" /><figcaption>Beta 5 · 1:1 Widget &amp; REST-API</figcaption></figure>
+      <figure class="shot"><img src="./docs/assets/beta/06_beta_tv_apps_config.png" alt="Beta: TV-Apps individuell konfigurierbar" loading="lazy" /><figcaption>Beta 6 · TV-Apps konfigurieren</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- SECTION 3: DLNA DEMO VIDEO -->
+  <section id="dlna-demo" class="panel">
     <h2>🎬 Demo-Video: DLNA Request (Loewe Buddy)</h2>
-    <p class="meta">Direkte Wiedergabe von <code>docs/DLNA Request.mp4</code> im Browser:</p>
+    <p class="meta">Direkte Wiedergabe von <code>docs/DLNA Request.mp4</code> (H.264 / MP4) im Browser:</p>
     <div class="video-wrap">
       <video controls playsinline preload="metadata">
         <source src="./docs/DLNA%20Request.mp4" type="video/mp4" />
@@ -116,19 +371,51 @@
         <a href="./docs/DLNA%20Request.mp4" style="color: var(--accent);">Video direkt herunterladen</a>.
       </video>
     </div>
-    <p>
+    <div class="nav-row">
       <a class="btn btn-secondary" href="./docs/DLNA%20Request.mp4" download>MP4 herunterladen</a>
-    </p>
+      <a class="btn btn-secondary" href="https://github.com/keeper161283/LoeweBuddy/blob/main/CHANGELOG.md">Vollständiges Changelog</a>
+      <a class="btn btn-secondary" href="https://github.com/keeper161283/LoeweBuddy/blob/main/docs/KNOWN_ISSUES.md">Known Issues</a>
+    </div>
   </section>
 
-  <hr />
-  <p>
-    <strong>Kontakt / Support:</strong> Michael Loth · Baarblickstrasse 8 · 78073 Öfingen, Deutschland ·
-    <a href="mailto:keeper161283@gmail.com" style="color: var(--accent);">keeper161283@gmail.com</a>
-  </p>
   <footer>
-    Loewe Buddy ist ein unabhängiges Community-Projekt und keine offizielle App der Loewe Technology GmbH.
+    <p>
+      <strong>Kontakt / Support:</strong> Michael Loth · Baarblickstrasse 8 · 78073 Öfingen, Deutschland ·
+      <a href="mailto:keeper161283@gmail.com">keeper161283@gmail.com</a> ·
+      <a href="./privacy-policy.html">Datenschutzerklärung / Privacy Policy</a>
+    </p>
+    <p>Loewe Buddy ist ein unabhängiges Community-Projekt und keine offizielle App der Loewe Technology GmbH.</p>
   </footer>
 </main>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+  <button id="lightbox-close" class="lightbox-close" type="button">Schließen (ESC)</button>
+  <img id="lightbox-img" src="" alt="" />
+  <div id="lightbox-caption" class="lightbox-caption"></div>
+</div>
+
+<script>
+  (function () {
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close');
+    function close() { lb.classList.remove('open'); lbImg.src = ''; }
+    document.querySelectorAll('figure.shot').forEach(fig => {
+      fig.addEventListener('click', () => {
+        const img = fig.querySelector('img');
+        const cap = fig.querySelector('figcaption');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = cap ? cap.textContent : img.alt;
+        lb.classList.add('open');
+      });
+    });
+    closeBtn.addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  })();
+</script>
 </body>
 </html>
