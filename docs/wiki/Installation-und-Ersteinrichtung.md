@@ -21,7 +21,14 @@ Diese Anleitung führt dich Schritt für Schritt von der ersten Verbindung mit d
    - **„Im WLAN suchen“** – wechselt direkt ins TV-Menü und startet sofort die automatische Heimnetz-Erkennung (SSDP + UPnP/DIAL-Probes).
    - **„Meine Loewe TVs“** – öffnet direkt die TV-Übersicht (auch zum manuellen Hinzufügen per IP-Adresse).
 2. Wähle deinen gefundenen Loewe TV über **„Übernehmen“** aus. Modellname (z. B. *Loewe Reference 85*), Chassis, Softwareversion, Artikel-/Seriennummer und MAC-Adresse werden automatisch erkannt.
-3. Tippe auf **„Koppeln“** und bestätige die Zugriffsanfrage einmalig auf dem Bildschirm deines Loewe TVs.
+3. Tippe auf **„Koppeln“** und bestätige die **Ja/Nein-Abfrage** direkt auf dem Bildschirm deines eingeschalteten Loewe TVs.
+   - Wird die Kopplung am TV abgelehnt (**Nein** / **Back** / Timeout), bleibt der TV dennoch sauber in deiner Geräteliste gespeichert und kann später jederzeit erneut gekoppelt werden.
+
+### Sitzungs-Freigabe & Dauerzugriff am TV
+- **Standard-Sitzungsschutz:** Bei jeder frischen Verbindung fragt der TV am Bildschirm per Ja/Nein-Dialog, ob Loewe Buddy die Steuerung übernehmen darf:
+  - **Ja** → sofortiger **Vollzugriff** für diese Sitzung.
+  - **Nein / Abbruch** → sicherer **Lesemodus & Timer-Programmierung** (Status, EPG, Senderlisten, DR+-Übersicht & Timer setzen bleiben verfügbar; aktive Steuerbefehle bleiben gesperrt). Über das obere Hinweisbanner kannst du die Steuerung jederzeit erneut anfragen.
+- **Dauerzugriff anfragen:** Im oberen Banner oder unter *Setup → Komfort → TV, Sprache & PIN → TV-Kopplungsdialog & Verbindungs-OSD* kannst du per Dialog **dauerhaften Vollzugriff** am TV anfragen und dort einmalig mit **Ja** bestätigen. Danach entfällt die Sitzungs-Abfrage für diesen TV und jede frische Verbindung meldet sich lediglich dezent per Kurz-OSD (*„Loewe Buddy von `<Gerät>` verbunden“*).
 
 ### Multi-TV & TV entfernen
 - Du kannst beliebig viele Loewe TVs verwalten und oben in der Kopfzeile blitzschnell zwischen ihnen wechseln.
@@ -29,7 +36,7 @@ Diese Anleitung führt dich Schritt für Schritt von der ersten Verbindung mit d
 
 ---
 
-## 3. Design, Fernbedienungs-Skins & Hinweis-Iconsets
+## 3. Design, Fernbedienungs-Skins, Formfaktoren & Hinweis-Iconsets
 
 Unter **Setup → Oberfläche & UI** passt du die App vollständig an deinen Geschmack an:
 
@@ -50,9 +57,10 @@ Im Setup unter **Hinweis-Icons & Animationen** stehen drei Stile mit Live-Vorsch
 2. **Schlicht farbig** – Minimalistische, farbige Loewe-os4-Geometrie-Indikatoren.
 3. **Schlicht** – Puristische, rein **weiße** Zentral-Icons im Geräterahmen (drehende Sanduhr als einziges animiertes Zentral-Icon; statischer OK-Haken, Info-`i` und `X`) mit schlichtem, flachem Akzentbalken (bei Arbeit fließend links ↔ rechts gleitend, bei OK/Hinweis/Fehler von links nach rechts aufbauend).
 
-### Navigation & Scroll-Komfort
-- Die **Setup-Unterkategorien-Leiste** (*Oberfläche, Komfort, Medien & EPG, Verbindung & Diagnose, Info*) ist fest oben fixiert und scrollt bei langen Listen nicht mit.
-- Ein dezenter **vertikaler Scrollbalken** am rechten Rand in der aktuellen App-Akzentfarbe zeigt beim vertikalen Scrollen die Position an und blendet sich im Ruhezustand vollständig aus.
+### Navigation, Formfaktoren (Foldable & Tablet) & Scroll-Komfort
+- **2-stufiges feststehendes Setup-Unterband:** Die Setup-Kategorien und das zweite Unterband für lange Themenbereiche (*Oberfläche & UI*, *Komfort*, *Verbindung & Diagnose*) sind oben fixiert und scrollen bei langen Listen nicht mit.
+- **Foldables, Tablets & Querformat:** Auf aufgeklappten Foldables (inkl. **Tabletop-Modus** mit Scharnier-Trennung) und Tablets wechselt die App automatisch auf die seitliche **SL420-Navigationsleiste (`Navigation Rail`)**, 2-Pane-Ansichten sowie Mehrspalten-Raster (`2–4` Spalten für Sender & DR+, `1–3` Spalten für Timer & DLNA). Im Smartphone-Querformat spart eine kompakte Kopfzeile Höhe; Listentitel unterstützen mehrzeilige Darstellung.
+- **Auto-Hide-Scrollbalken:** Ein dezenter vertikaler Scrollbalken am rechten Rand in der aktuellen App-Akzentfarbe zeigt beim vertikalen Scrollen die Position an und blendet sich im Ruhezustand vollständig aus.
 
 ---
 
@@ -65,7 +73,8 @@ Unter **Setup → Komfort → *Pay-TV & Sky Jugendschutz-PIN (CI+)*** kannst du 
 
 ---
 
-## 5. Homescreen-Widget & Sprachen
+## 5. Homescreen-Widget, Sprachantworten (TTS) & Sprachen
 
-- **Natives Android-Widget:** Unter *Setup → Komfort, Widget & Hausautomatisierung* konfigurierst du Layout (*Kompakt / Standard / Erweitert mit EPG*), 5 Haupttasten und 2 Schnellaktions-Slots in einer **1:1-Live-Vorschau**.
-- **7 Sprachen:** Deutsch (`DE`), Englisch (`EN`), Spanisch (`ES`), Französisch (`FR`), Italienisch (`IT`), Niederländisch (`NL`) & Japanisch (`JA`) – inklusive integriertem **Lokalisierungseditor** für eigene Begriffsanpassungen.
+- **Natives Android-Widget:** Unter *Setup → Komfort → Widgets & REST-API* konfigurierst du Layout (*Kompakt / Standard / Erweitert mit EPG*), 5 Haupttasten und 2 Schnellaktions-Slots in einer **1:1-Live-Vorschau**.
+- **Lokale Sprachantworten (TTS):** Unter *Setup → Komfort → TV, Sprache & PIN* lassen sich kurze, flüssige Sprachbestätigungen direkt auf dem Gerät aktivieren – wählbar aus **3 weiblichen und 3 männlichen Stimmenmustern** mit direkter Hörprobe.
+- **7 Sprachen:** Deutsch (`DE`), Englisch (`EN`), Spanisch (`ES`), Französisch (`FR`), Italienisch (`IT`), Niederländisch (`NL`) & Japanisch (`JA`) – vollständig lokalisiert inklusive integriertem **Lokalisierungseditor** für eigene Begriffsanpassungen.

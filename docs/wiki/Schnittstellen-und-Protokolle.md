@@ -14,10 +14,13 @@ Die primäre Steuerungsschnittstelle für Loewe Chassis **`SL1xx`–`SL5xx`** (L
 - **Transport:** HTTP/1.1 `POST` mit `Content-Type: application/soap+xml; charset=utf-8` (UTF-8 XML-Envelope).
 - **Sequentielle Verarbeitung:** Ältere und klassische Loewe-Chassis (`SL1xx`–`SL5xx`) verarbeiten parallele SOAP-Verbindungen empfindlich; Loewe Buddy serialisiert SOAP-Aufrufe deshalb strikt über eine sequentielle Queue pro TV.
 
-### Kopplung (Pairing) & Sitzung
-1. **Gerätezugriff anfordern (`RequestAccess`):** Die App sendet ihre eindeutige `ClientId` und einen Anzeigenamen (*Loewe Buddy*).
-2. **Bestätigung am TV:** Der Nutzer bestätigt die Zugriffsanfrage einmalig am Fernsehgerät.
-3. **Zugangsstatus:** Der TV liefert `AccessStatus = Accepted` sowie den `fcid` / `ClientId`-Kontext, der lokal im TV-Profil gespeichert wird.
+### Kopplung (Pairing), Sitzungs-Freigabe & Dauerzugriff
+1. **Gerätezugriff anfordern (`RequestAccess`):** Die App sendet ihre eindeutige `ClientId` und einen Anzeigenamen (*Loewe Buddy*). Der TV liefert `AccessStatus = Accepted` (oder `Pending`) samt `fcid`/`ClientId`-Kontext.
+2. **Echter Ja/Nein-Bestätigungsdialog am TV (`SetActionField` / `GetActionField`, API v1.0.47 Kap. 9.17):** Ist der Fernseher eingeschaltet, blendet Loewe Buddy direkt eine Ja/Nein-Abfrage auf dem TV-Bildschirm ein (`Selectors = Yes, No`) und pollt `GetActionField(RequestId)` auf die explizite Bedienerentscheidung (`ConsumedPositive` = Ja, `ConsumedNegative` = Nein, `ConsumedEscape` = Abbruch/Back, `Timeout` = Zeitüberschreitung). Auch bei abgelehnter Kopplung wird das gefundene Gerät in der TV-Übersicht gespeichert, sodass jederzeit erneut gekoppelt werden kann.
+3. **Sitzungs-Freigabe (Vollzugriff vs. Lesemodus & Timer):** Nach der Erstkopplung fragt Loewe Buddy beim Start jeder neuen Sitzung per TV-OSD (`SetActionField` mit Ja/Nein), ob die Steuerung übernommen werden darf:
+   - **Ja (`ConsumedPositive`):** Voller Steuerungszugriff (Fernbedienung, Umschalten, Lautstärke, DR+, Live-Settings).
+   - **Nein / Back / Timeout:** Sicherer **Lesemodus & Timer-Programmierung** – Status, Senderlisten, EPG, DR+-Übersicht sowie das Setzen von Timern bleiben nutzbar, während aktive TV-Steuerbefehle blockiert sind.
+4. **Dauerzugriff & Sitzungshinweis:** Über den App-Dialog (*Dauerzugriff anfragen*) kann am TV eine einmalige Ja/Nein-Bestätigung für dauerhaften Vollzugriff eingeholt werden (pro TV-Profil gespeichert). Ist Dauerzugriff aktiv, entfällt die Sitzungs-Abfrage und der TV zeigt bei jeder frischen Verbindung lediglich einen dezenten Kurz-Hinweis (*„Loewe Buddy von `<Gerät>` verbunden“*, `IsTimeout = 1`).
 
 ### Wichtige SOAP-Operationen
 | Bereich | SOAP-Methoden / Protokoll-Details |
@@ -29,7 +32,7 @@ Die primäre Steuerungsschnittstelle für Loewe Chassis **`SL1xx`–`SL5xx`** (L
 | **EPG (TV-Datenbank)** | `GetCurrentEvent`, `GetNextEvent` sowie `CreateIterator` / `GetNextItems` auf der internen EPG-Datenbank `de.loewe.sl2.epg` (`SL3xx`–`SL5xx`, inkl. **DVB-SI Feld `2011`** für numerische FSK-Altersfreigabe `16`/`18`), optional angereichert durch freie Web-EPG-Quellen (`Auto`-Modus) |
 | **Pay-TV / CI+ & Sky-Erkennung** | `GetChannelList` / `GetMediaItem` liefern pro Sender die Attribut-Bitmaske (`Bit 1` = Encrypted, `Bit 2` = CI+, `Bit 16` = Parental Lock, `Bit 2048` = Assigned CI Slot) sowie die `MediaItemUuid` (`chl0:00-00080085ffff…` → **DVB-ONID `0x0085` = `133` = Sky Deutschland**). In Kombination mit DVB-SI Feld `2011` & `ExtendedInfo` erkennt Loewe Buddy FSK-16+/18-Abfragen zuverlässig |
 | **DR+ Archiv & Timer** | `GetDRPlusList` / Archiv-Abfrage, `GetTimerList`, `ProgramTimer`, `DeleteTimer`, DR+ Follow Me & DR+ Share |
-| **OSD & Live-Systemeinstellungen** | OSD-Nachrichten direkt auf dem TV-Bildschirm einblenden; Auslesen & Umschalten von Live-Settings (*Wake-on-LAN, WolInteractive, Multiroom, Ton-/Untertitelspur*), Speicher-Volumes, Kindersicherung & Feature-Upgrades |
+| **OSD, ActionFields & Live-Systemeinstellungen** | `SetActionField` / `GetActionField` für interaktive Ja/Nein-Bestätigungen (`ConsumedPositive`/`ConsumedNegative`/`ConsumedEscape`/`Timeout`) und Kurz-Meldungen (`IsTimeout`); Auslesen & Umschalten von Live-Settings (*Wake-on-LAN, WolInteractive, Multiroom, Ton-/Untertitelspur*), Speicher-Volumes, Kindersicherung & Feature-Upgrades |
 
 ---
 
