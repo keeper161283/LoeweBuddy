@@ -19,6 +19,7 @@
 | **Bild aus (Audio-Only)** | *„Bild aus“*, *„Bildschirm aus“*, *„Panel aus“* | *„Screen off“*, *„Audio only“* | Führt das positions- & mehrkanaltonsichere **Bild-aus-Makro** aus (TV, DR+, DLNA & Radio) |
 | **Radiomodus** | *„Radio“*, *„Radiomodus“*, *„Radio ein“* | *„Radio“* | Schaltet in den TV-Radiomodus (`RADIO_MODE`) |
 | **TV-Status abfragen** | *„Was läuft“*, *„Welcher Sender“*, *„TV Status“*, *„Status“* | *„What is playing“* | Liest aktuellen Sender, Betriebsmodus & Lautstärke live aus |
+| **Sprachhilfe & Vorschläge** | *„Hilfe“*, *„Hilf mir“*, *„Was kannst du“*, *„Was kann ich dir sagen“* | *„Help“*, *„What can you do“* | Öffnet das Befehls-Vorschlags-Popup inkl. Link zu dieser Wiki-Seite + TTS-Rückmeldung (*„Das sind ein paar Vorschläge.“*) |
 
 ---
 
@@ -62,6 +63,7 @@ Die Sprachsteuerung übersetzt gängige gesprochene Sendernamen automatisch auf 
 | **Aktuelle Sendung aufnehmen** | *„Nimm die aktuelle Sendung auf“*, *„Aktuelle Sendung aufnehmen“*, *„Nimm diesen Film auf“* | *„Record current show“*, *„Record this program“* | Ermittelt die laufende EPG-Sendung des aktiven Senders und programmiert den exakten DR+-Timer (mit Sofortaufnahme-Fallback, falls kein EPG vorliegt) |
 | **EPG-Timer: Sendung + Sender** | *„Nimm Tatort von ARD auf“*, *„Nimm die Sendung Heute Journal auf ZDF auf“*, *„Programmiere Timer für The Blacklist von Sky Atlantic“*, *„Tagesschau von Das Erste aufnehmen“* | *„Record News on BBC One“*, *„Schedule recording for Tatort from ARD“* | Sucht im **TV-EPG** + **Web-EPG** nach dem **chronologisch nächsten laufenden oder kommenden Treffer** auf dem genannten Sender und programmiert direkt den DR+-Timer |
 | **EPG-Timer: nur Sendung** | *„Nimm Tagesschau auf“*, *„Programmiere Timer für Terra X“*, *„Tatort aufnehmen“* | *„Record Tagesschau“* | Durchsucht alle Sender im EPG nach dem zeitlich allernächsten Treffer und setzt den DR+-Timer |
+| **EPG-Timer mit Uhrzeit, Wochentag oder Datum** | *„Nimm Tagesschau gegen 20 Uhr auf“*, *„Nimm Tagesschau um 20:15 Uhr von ARD auf“*, *„Nimm Tatort am Montag um 20:15 Uhr auf“*, *„Nimm Tagesschau am 11. um 20 Uhr von ARD auf“*, *„Nimm Terra X am 11. Januar um 19:30 Uhr auf“* | *„Record News at 8 pm on BBC One“*, *„Record Tatort on Monday at 20:15“* | Filtert den EPG gezielt nach Uhrzeit (Toleranzfenster bei *„gegen“*), nächstem passenden Wochentag oder Monatstag (inkl. automatischem Monats-/Jahreswechsel) und programmiert den exakten DR+-Timer |
 
 > 💡 **Tipp:** Für mehrtägige EPG-Programmierung empfiehlt sich im Setup unter **Medien & EPG** die Quelle **Auto (TV-DB → Web-EPG)**, damit auch Sendungen der nächsten 7 Tage gefunden werden, deren TV-EPG gerade nicht geladen ist.
 

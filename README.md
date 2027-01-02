@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Google%20Play-Release%20v1.8.13-3fb950?style=flat-square" alt="Release v1.8.13" />
-  <img src="https://img.shields.io/badge/Beta-v1.8.14%2B-f0b429?style=flat-square" alt="Beta v1.8.14+" />
+  <img src="https://img.shields.io/badge/Beta-v1.8.15--beta-f0b429?style=flat-square" alt="Beta v1.8.15-beta" />
   <img src="https://img.shields.io/badge/Heimnetz-100%25%20Lokal-6cb4ee?style=flat-square" alt="100% Lokal" />
   <a href="./docs/wiki/Home.md"><img src="https://img.shields.io/badge/Wiki-REST--API%20%26%20Schnittstellen-1f6feb?style=flat-square" alt="Wiki" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT%20(Docs)-lightgrey?style=flat-square" alt="License MIT" /></a>
@@ -69,9 +69,14 @@ Vollständiger Funktionsumfang des aktuellen Releases **`v1.8.13` (Build `10813`
 
 ---
 
-## 🧪 Beta / Vorschau `v1.8.14+` *(Entwicklungsstand nach Release `v1.8.13`)*
+## 🧪 Beta / Vorschau `v1.8.15-beta` *(Entwicklungsstand nach Release `v1.8.13`)*
 
 Neue Funktionen in aktiver Entwicklung für das nächste Update oberhalb von `v1.8.13`:
+- **Vollständige TV-Systemeinstellungen & Kindersicherung (Loewe Remote API v1.0.47):** Neuer 4-Reiter-Dialog (*System, Kindersicherung, Upgrades, TV-Export*) direkt aus dem Live-Status-Popup und *Setup → Komfort*: bearbeitbarer **TV-Netzwerkname (`NetworkHostName`)**, Live-Schalter (*Wake-on-LAN, WolInteractive, Multiroom, DLNA-Renderer, DR+ Streaming-Server*), vollständige **Mobile-Recording**-Auslesung (`POP3`/`IMAP`, Abruf-Zeitfenster, E-Mail, maskierte PIN), komplette **TV-Kindersicherung** (`LockAll`, tägliches Zeitfenster `LockAllDaily`, FSK `6/12/16/18` & **Einzelsender sperren/entsperren** mit im Diagnoselog maskierter TV-PIN), **Feature-Upgrades** per Artikelnummer sowie **TV-Export-Prüfung** (`ExportServiceLists` / `settings.txt`).
+- **120-FPS EPG-Zeitleiste (GPU-Canvas & Viewport-Culling):** Neu aufgebaute EPG-Zeitleiste mit GPU-`drawWithCache`-Rendering, `O(log N)`-Suche und fixierter Zeitachse für flüssiges horizontales Scrollen auch bei großen Senderlisten.
+- **Sprachhilfe-Popup & zeit-/datumsbasierte EPG-Aufnahmen:** Fragen wie *„Hilfe“*, *„Hilf mir“*, *„Was kannst du“* oder *„Was kann ich dir sagen“* öffnen ein kompaktes Vorschlags-Popup mit Wiki-Direktlink & TTS-Antwort (*„Das sind ein paar Vorschläge.“*). EPG-Timer-Befehle unterstützen nun Uhrzeit, Wochentag & Monatstag (*„Nimm Tagesschau gegen 20 Uhr auf“*, *„am Montag um 20:15 Uhr“*, *„am 11. um 20 Uhr“*).
+- **Kompakteres Querformat, Assist-Schnellleiste & Kopfzeilen-Mikrofon:** Einklappbare Filter-/Listen-Leisten im Querformat, einstellbare Spaltenanzahl im Setup, Assist-Schnellleiste (*Bild aus, Sleep, Sprache, Streaming*) im Querformat & Tabletop-Modus, optionaler Mikrofon-Schnellbutton in der Kopfzeile sowie Einbinden ungekoppelter TVs ohne sofortige Kopplungsanfrage.
+- **Stabilitäts- & Concurrency-Härtung:** Prozessweiter Per-Host-Mutex für TV-Port `905` (App, Widget, REST-API & AppFunctions kollidieren nicht mehr), gehärtete TTS- & EPG-Caches, TV-Wechsel-Generation (`activeTvEpoch`), abgesicherter Pay-TV-Auto-PIN-Guard sowie atomares, absturzsicheres Dateischreiben für Backups und Einstellungen.
 - **Echter TV-Kopplungsdialog, Sitzungs-Freigabe & Dauerzugriff am TV:** Bei der Erstkopplung blendet der eingeschaltete Loewe TV eine echte Ja/Nein-Abfrage (`SetActionField` / `GetActionField`) ein; auch bei abgelehnter Kopplung bleibt der TV sauber in der Geräteliste. Bei jeder neuen Sitzung fragt der TV am Bildschirm nach Steuerungsfreigabe (**Ja** = Vollzugriff, **Nein** = sicherer **Lesemodus & Timer-Programmierung**). Für maximalen Komfort lässt sich per App-Dialog ein **dauerhafter Vollzugriff** am TV anfragen und mit Ja bestätigen; frische Sitzungen melden sich dann dezent per Kurz-OSD (*„Loewe Buddy von `<Gerät>` verbunden“*).
 - **Neue Formfaktoren (Foldables & Tablets) & Querformat-Feinschliff:** Adaptive Layouts für aufgeklappte **Foldables** (inkl. **Tabletop-Modus** mit echter Scharnier-Trennung über Jetpack WindowManager) und **Tablets** mit seitlicher SL420-Navigationsleiste (`Navigation Rail`), 2-Pane-Cockpit sowie dynamischen Mehrspalten-Rastern (`2–4` Spalten für Sender & DR+, `1–3` Spalten für Timer & DLNA). Im Querformat spart eine kompakte Kopfzeile Höhe; Listentitel unterstützen mehrzeilige Darstellung.
 - **Lokale Sprachantworten (TTS) mit 6 Stimmenmustern & Loxone-Vorlagen:** Kurze, flüssige Sprachbestätigungen direkt auf dem Gerät (3 weibliche & 3 männliche Stimmenmuster mit sofortiger Hörprobe) sowie fertige **Loxone-Config-Vorlagen** (`VO_LoeweBuddy.xml` / `VI_LoeweBuddy.xml`) für die REST-API.
@@ -85,7 +90,7 @@ Neue Funktionen in aktiver Entwicklung für das nächste Update oberhalb von `v1
 - **Cloud- & Lokal-Backup / Wiederherstellen (OneDrive, Google Drive & Co.):** Sichern & Wiederherstellen gleichberechtigt nebeneinander ohne Redundanzen – Wiederherstellen öffnet gezielt alle Cloud- & Datei-Apps (Samsung Eigene Dateien inkl. OneDrive & Google Drive, Google Drive, WEB.DE, Nextcloud, Total Commander) und unterstützt zusätzlich direktes **Teilen / Öffnen mit → Loewe Buddy** aus jeder Cloud-App.
 - **Verbessertes Erstverwendungs-Onboarding & TV-Löschen:** Direkte WLAN-Suche & Sprung ins TV-Menü beim Erststart ohne eingerichteten TV; jeder gespeicherte TV (inkl. letztem Profil) lässt sich mit Bestätigungsdialog sauber entfernen.
 
-### Vorschau – Beta `v1.8.14+`
+### Vorschau – Beta `v1.8.15-beta`
 
 | Classic Assist Silber (Hellmodus) | Neues Hinweis-Iconset „Schlicht“ |
 | :---: | :---: |

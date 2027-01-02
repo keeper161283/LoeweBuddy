@@ -12,7 +12,7 @@ Die primäre Steuerungsschnittstelle für Loewe Chassis **`SL1xx`–`SL5xx`** (L
 
 - **Endpunkt:** `http://<TV-IP>:905/loewe_tablet_0001`
 - **Transport:** HTTP/1.1 `POST` mit `Content-Type: application/soap+xml; charset=utf-8` (UTF-8 XML-Envelope).
-- **Sequentielle Verarbeitung:** Ältere und klassische Loewe-Chassis (`SL1xx`–`SL5xx`) verarbeiten parallele SOAP-Verbindungen empfindlich; Loewe Buddy serialisiert SOAP-Aufrufe deshalb strikt über eine sequentielle Queue pro TV.
+- **Sequentielle Verarbeitung:** Ältere und klassische Loewe-Chassis (`SL1xx`–`SL5xx`) verarbeiten parallele SOAP-Verbindungen empfindlich; Loewe Buddy serialisiert SOAP-Aufrufe deshalb prozessweit über einen Per-Host-Mutex pro TV (gemeinsam für App-UI, Widget, REST-API und AppFunctions).
 
 ### Kopplung (Pairing), Sitzungs-Freigabe & Dauerzugriff
 1. **Gerätezugriff anfordern (`RequestAccess`):** Die App sendet ihre eindeutige `ClientId` und einen Anzeigenamen (*Loewe Buddy*). Der TV liefert `AccessStatus = Accepted` (oder `Pending`) samt `fcid`/`ClientId`-Kontext.
@@ -32,7 +32,7 @@ Die primäre Steuerungsschnittstelle für Loewe Chassis **`SL1xx`–`SL5xx`** (L
 | **EPG (TV-Datenbank)** | `GetCurrentEvent`, `GetNextEvent` sowie `CreateIterator` / `GetNextItems` auf der internen EPG-Datenbank `de.loewe.sl2.epg` (`SL3xx`–`SL5xx`, inkl. **DVB-SI Feld `2011`** für numerische FSK-Altersfreigabe `16`/`18`), optional angereichert durch freie Web-EPG-Quellen (`Auto`-Modus) |
 | **Pay-TV / CI+ & Sky-Erkennung** | `GetChannelList` / `GetMediaItem` liefern pro Sender die Attribut-Bitmaske (`Bit 1` = Encrypted, `Bit 2` = CI+, `Bit 16` = Parental Lock, `Bit 2048` = Assigned CI Slot) sowie die `MediaItemUuid` (`chl0:00-00080085ffff…` → **DVB-ONID `0x0085` = `133` = Sky Deutschland**). In Kombination mit DVB-SI Feld `2011` & `ExtendedInfo` erkennt Loewe Buddy FSK-16+/18-Abfragen zuverlässig |
 | **DR+ Archiv & Timer** | `GetDRPlusList` / Archiv-Abfrage, `GetTimerList`, `ProgramTimer`, `DeleteTimer`, DR+ Follow Me & DR+ Share |
-| **OSD, ActionFields & Live-Systemeinstellungen** | `SetActionField` / `GetActionField` für interaktive Ja/Nein-Bestätigungen (`ConsumedPositive`/`ConsumedNegative`/`ConsumedEscape`/`Timeout`) und Kurz-Meldungen (`IsTimeout`); Auslesen & Umschalten von Live-Settings (*Wake-on-LAN, WolInteractive, Multiroom, Ton-/Untertitelspur*), Speicher-Volumes, Kindersicherung & Feature-Upgrades |
+| **OSD, ActionFields & Live-Systemeinstellungen** | `SetActionField` / `GetActionField` für interaktive Ja/Nein-Bestätigungen (`ConsumedPositive`/`ConsumedNegative`/`ConsumedEscape`/`Timeout`) und Kurz-Meldungen (`IsTimeout`); vollständiges `GetSettings` / `SetSetting` (Kap. 9.19: `NetworkHostName`, `WolEnable`, `WolInteractive`, `MultiroomActive`, `RendererState`, `StreamingShareServer`, Ton-/Untertitelspur & Mobile-Recording-Details `POP3`/`IMAP` + Abruf-Zeitfenster), Speicher-Volumes (`GetVolumes`), komplette TV-Kindersicherung (`GetParentalLock` / `ParentalLock`, Kap. 9.21: `LockAll`, `LockAllDaily`, `LockAgeRelated` `3..18`, `LockSingle` + `LocatorSequence` mit im Diagnoselog maskierter TV-PIN), Feature-Upgrades (`GetFeature`, `ActivateFeaturePackage`, `DeactivateFeaturePackage`, Kap. 9.18) sowie `ExportServiceLists` (`settings.txt`-Prüfung) |
 
 ---
 

@@ -2,6 +2,21 @@
 
 Alle nennenswerten Änderungen an **Loewe Buddy** (`de.community.tvbuddy`) orientieren sich an [Semantic Versioning](https://semver.org/).
 
+## [1.8.15-beta] – 2027-01-01 *(Beta – Build 10815)*
+### Hinzugefügt
+- **Vollständige TV-Systemeinstellungen & Kindersicherung (Loewe Remote API v1.0.47):** Neuer 4-Reiter-Dialog (*System, Kindersicherung, Upgrades, TV-Export*) direkt über das Live-Status-Popup sowie *Setup → Komfort*:
+  - **System & Netzwerk:** Bearbeitbarer **TV-Netzwerkname (`NetworkHostName`)**, Live-Schalter (`WolEnable`, `WolInteractive`, `MultiroomActive`, `RendererState`, `StreamingShareServer`), Ton-/Untertitelspur, ausklappbare Rohwerte sowie vollständige **Mobile-Recording**-Auslesung (`POP3`/`IMAP`, Abruf-Zeitfenster `HH:mm–HH:mm`, E-Mail, maskierte PIN + Übernehmen).
+  - **TV-Kindersicherung (`GetParentalLock` / `ParentalLock`):** 4-stellige TV-PIN (flüchtig im RAM, im SOAP-Diagnoselog automatisch als `pin="****"` maskiert), Komplettsperre (`LockAll`), tägliches Zeitfenster (`LockAllDaily`), Altersfreigabe (`LockAgeRelated` / FSK `6/12/16/18`) sowie **Einzelsender sperren/entsperren** (`LockSingle`).
+  - **Feature-Upgrades & TV-Export:** Aktivieren/Deaktivieren von Feature-Paketen per Artikelnummer (`ActivateFeaturePackage` / `DeactivateFeaturePackage`) sowie Prüfung von `ExportServiceLists` auf eingebettete `settings.txt`-Daten.
+- **Erweiterte Sprachsteuerung (Hilfe-Popup & Datum/Wochentag/Uhrzeit für EPG-Aufnahmen):**
+  - Fragen wie *„Hilfe“*, *„Hilf mir“*, *„Was kannst du“* oder *„Was kann ich dir sagen“* öffnen ein kompaktes Befehls-Popup mit Direktlink zum Sprachbefehle-Wiki und kurzer TTS-Antwort (*„Das sind ein paar Vorschläge.“*).
+  - EPG-Timer-Sprachbefehle unterstützen nun Zeit- & Datumsangaben (*„Nimm Tagesschau gegen/um 20 Uhr auf“*, *„am Montag um 20:15 Uhr“*, *„am 11. um 20 Uhr“*, *„am 11. Januar“*) über In-App-Sprache, Gemini AppFunctions und REST-API `/voice`.
+- **Kompakteres Querformat, Assist-Schnellleiste & Kopfzeilen-Mikrofon:** Sender-, EPG- und DR+-Listen sind im Querformat deutlich kompakter mit einklappbaren Filter-/Listen-Leisten; die Spaltenanzahl lässt sich im Setup anpassen. Im Querformat & Tabletop-Modus steht die Assist-Schnellleiste (*Bild aus, Sleep, Sprache, Streaming*) direkt bereit; ein optionaler Mikrofon-Schnellbutton in der Kopfzeile startet die Sprachsteuerung von jedem Reiter. Ungekoppelte TVs lassen sich nun auch ohne sofortige Kopplungsanfrage einbinden.
+
+### Optimiert & Behoben
+- **120-FPS EPG-Zeitleiste (GPU-Canvas & Viewport-Culling):** Neu implementiertes GPU-`drawWithCache`-Rendering mit `O(log N)`-Suche und fixierter Zeitachse sorgt für flüssiges horizontales Scrollen auch bei großen Senderlisten.
+- **Stabilität, Thread-Sicherheit & Crash-Resilienz gehärtet:** Prozessweiter Per-Host-Mutex für TV-Port `905` (verhindert Parallelkollisionen zwischen App, Widget, REST-API & AppFunctions), abgesicherte TTS-Initialisierung & AudioFocus-Synchronisation, Thread-sicheres externes EPG-Repository (`ConcurrentHashMap` + Cache-Generation), synchronisierte Start-/Stop-Lifecycles für DLNA- & REST-Server, TV-Wechsel-Generation (`activeTvEpoch`) gegen veraltete Antworten, gehärteter Pay-TV-Auto-PIN-Guard, Reference-Counter für `isBusy`, sicherer WOL-Job-Cleanup sowie atomares, absturzsicheres Dateischreiben (`AtomicFileWriter`) für Backups, Verlauf und Einstellungen.
+
 ## [1.8.14-beta] – 2026-12-31 *(Beta – Build 10814)*
 ### Hinzugefügt
 - **Echter TV-Kopplungsdialog, Sitzungs-Freigabe & Dauerzugriff am TV-Bildschirm:** Bei der Erstkopplung blendet der eingeschaltete Loewe TV nun eine echte Ja/Nein-Abfrage (`SetActionField` / `GetActionField`) ein; auch bei abgelehnter Kopplung bleibt der TV sauber in der Geräteliste erhalten. Bei jeder neuen Sitzung fragt der TV per Ja/Nein-Dialog, ob Loewe Buddy die Steuerung übernehmen darf (**Ja** = Vollzugriff, **Nein** = sicherer **Lesemodus & Timer-Programmierung**). Für maximalen Komfort lässt sich per App-Dialog ein **dauerhafter Vollzugriff** am TV anfragen und mit Ja bestätigen; frische Sitzungen melden sich dann dezent per Kurz-OSD (*„Loewe Buddy von `<Gerät>` verbunden“*).
